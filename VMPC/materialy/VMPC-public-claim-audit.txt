@@ -1,0 +1,137 @@
+What the public VMPC arguments establish
+26 November 2026
+
+Verdict
+
+Bartosz Żółtak publicly claimed a solution of P versus NP in April 2026.
+His website's argument from estimated average inversion cost to strong
+one-wayness has an invalid inference. An exact counterexample below
+reproduces the numerical mean on the site's definition page. His February
+aside about probability factors below one also has a counterexample.
+These findings establish failures in the public reasoning. The separate
+claim about the event Φ, the truth of VMPC1 one-wayness, and the author's
+intentions cannot be decided by either counterexample.
+
+1. An exact test of the estimated-mean argument
+
+The informal Polish exposition on the definition page proposes the mean
+K(n)=n!/(7n/8)! at sizes divisible by eight. It compares its growth with
+a polynomial and concludes that VMPC is one-way. Its formal definition
+image elsewhere on the same page uses the probability of returning a
+valid preimage. In the FSE paper, the author explicitly qualifies the
+cost estimate by the inversion method he knew. The issue is the inference
+from a mean to the probability of successful efficient inversion.
+https://pieknafunkcja.pl/definicja.php
+https://pieknafunkcja.pl/images/DefinitionFunction1.png
+https://www.vmpcfunction.com/vmpc.pdf
+
+Take n divisible by eight and n≥24. On exactly the same uniform
+permutation sample space, let b=n² and K=K(n). Then K>b since its
+product contains at least the three factors n, n−1 and n−2. Define the
+following hypothetical cost profile:
+
+    T(P)=b                    if P(0)≠0,
+    T(P)=b+n(K−b)             if P(0)=0.
+
+Exactly (n−1)! of the n! permutations fix 0. Thus
+
+    E[T] = ((n−1)b + b + n(K−b))/n = K,
+    Pr[T≤n²] = (n−1)/n.
+
+This example works at every such size, reproduces the exact mean, and
+allows polynomial time to handle a full permutation. It is a counterexample
+to the inference from that mean alone. It does not prescribe a VMPC
+inverter with those running times. Possible running-time distributions
+with the same mean can have radically different success by a deadline.
+
+Even a claim about the BEST complete inverter must distinguish two goals.
+Suppose a function family g is efficiently computable and every algorithm
+that always returns a valid preimage has superpolynomial mean cost.
+Give inputs one independent fair tag bit. Define H(0,x)=(0,x) and
+H(1,x)=(1,g(x)). A fast decoder returns x on tag 0 and may give up on
+tag 1. It succeeds on exactly half of the generated inputs. Yet a complete
+inverter with polynomial mean cost for H would restrict to a complete
+inverter for g with polynomial mean cost: the conditional expected
+cost on the hard half is at most twice the unconditional mean, plus
+polynomial tag-handling overhead. Thus, under the original hypothesis,
+H retains hard mean complete inversion and fails strong one-wayness.
+This is a conditional separation of criteria. It assumes no actual
+superpolynomial lower bound for VMPC. The usual strong definition
+concerns every polynomial-time algorithm's valid-preimage success.
+https://eccc.weizmann.ac.il/resources/pdf/foc.pdf
+
+There are two distinct issues for P versus NP. A proven superpolynomial
+mean lower bound for EVERY complete inverter of this explicit, balanced,
+polynomially checkable family would itself imply P≠NP. Under P=NP, one
+could build a valid preimage in polynomial time by testing which prefixes
+have a full extension. The cost of a particular search, even measured
+exactly, supplies no such universal lower bound. The newly derived cost
+profile specifically addresses the additional jump from a mean to
+strong one-wayness. An argument using a success-probability reduction
+would need to be judged on its own premises.
+
+2. The February product argument
+
+For n equally likely labels, successively discard one of the labels
+still allowed. There are n−1 strictly subunit conditional survival
+probabilities and their product is 1/n. This refutes the public aside
+that being below one suffices. A common upper bound of one half across
+linearly many stages would give exponential decay. The public April
+description says an efficient inverter could be turned into a procedure
+realizing Φ. It leaves the actual conditional experiment and quantitative
+success transfer unspecified in the material we could verify.
+https://pieknafunkcja.pl/postepy/#020226
+https://pieknafunkcja.pl/postepy/#080426
+Prior derivation and Lean scope: VMPC-phi-audit.txt.
+
+3. Dated claims and independent status
+
+23 December 2021. The author described a first draft of his conclusion
+and expressly said the work was unfinished.
+https://pieknafunkcja.pl/postepy/#231221
+
+2 February and 8 April 2026. He announced substantive completion in
+February. In April he explicitly presented the claimed proof of
+one-wayness as resolving P versus NP.
+https://pieknafunkcja.pl/postepy/#020226
+https://pieknafunkcja.pl/postepy/#080426
+
+5 August and 10 November 2026. He described reformulating two important
+lemmas in August while maintaining that the final reasoning remained the
+same. The November update reported further revisions. These dates establish
+what he reported; they do not determine whether the underlying proof works.
+https://pieknafunkcja.pl/postepy/#050826
+https://pieknafunkcja.pl/postepy/#101126
+
+The project's blog header presents two years without a successful
+challenge after publication as sufficient under Clay's rules. Clay
+requires a qualifying publication, two years, and general mathematical
+acceptance even to consider a proposed solution. These rules concern
+prize recognition. Clay lists P versus NP as unsolved.
+https://pieknafunkcja.pl/postepy/
+https://www.claymath.org/millennium-problems/rules/
+https://www.claymath.org/millennium/p-vs-np/
+
+4. A standard of evidence for a stronger verdict
+
+An efficient method finding any preimage with inverse-polynomial success
+on infinitely many sizes would refute strong VMPC1 one-wayness directly.
+To test a specifically exponential upper bound on inverter success, a
+weaker example would suffice: for example success at least exp(−√n) on
+infinitely many sizes contradicts every upper bound exp(−cn) for a fixed
+c>0. Such success can still be negligible. This test applies to a rate
+claimed for inversion itself; a rate only for a different experiment Φ
+needs the quantitative relation to inversion. Neither success rate has
+been obtained for VMPC1 here.
+
+Lean verification
+
+VMPCMeanCost.lean checks the finite sum, sample count and early-finish
+count for any integers n>0 and K>b. It also checks the tagged decoder's
+success criterion and the restriction of any complete decoder to the hard
+branch. The correspondence with uniform input permutations, cost-model
+interpretation, conditional complexity argument and source analysis are
+written. VMPCStageProduct.lean checks the earlier telescoping counterexample.
+
+    lean -DwarningAsError=true VMPCMeanCost.lean
+    lean -DwarningAsError=true VMPCStageProduct.lean

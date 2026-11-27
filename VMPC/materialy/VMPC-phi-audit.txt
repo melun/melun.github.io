@@ -1,0 +1,167 @@
+VMPC1 and the proposed event Φ
+24 November 2026 | Audit of the publicly stated probability argument
+
+Finding
+
+The public claim that linearly many conditional probabilities strictly
+below one suffice for strong one-wayness has an exact counterexample.
+The author's stronger claim uses one half. Under the specific reading
+that the factors are probabilities of successive true entries given the
+entire public output, VMPC1's own preimage counts rule out linearly many
+such factors on typical outputs. The public material does not identify
+the actual factors with that reading. The status of the proposed Φ
+reduction and VMPC1 one-wayness remains open.
+
+1. What the sources say
+
+The February post describes a product beginning at stage 2 and ending
+at M, with M growing linearly in the permutation size. It reports factors
+smaller than one half and adds that factors smaller than one would
+suffice. In the displayed formula the conditions after the vertical bars
+are obscured. The April post describes an implication from an efficient
+randomized inverter to an efficient way to realize Φ. In particular an
+algorithmic reduction is a possible reading. The October and November
+updates discuss the manuscript and the claimed generality of the result.
+They do not give the conditions needed to identify the probability law
+in the displayed product. These statements are paraphrases.
+https://pieknafunkcja.pl/postepy/#020226
+https://pieknafunkcja.pl/postepy/final-formula.png
+https://pieknafunkcja.pl/postepy/#080426
+https://pieknafunkcja.pl/postepy/#071026
+https://pieknafunkcja.pl/postepy/#101126
+
+2. A counterexample to the strict-below-one criterion
+
+Let P be a uniform permutation on 0,…,n−1, n≥2. Then U=P(0) is exactly
+uniform on those n labels. Define E_j by U<n−j for j=0,…,n−1. All
+events are nested, E_0 is certain, and each is obtained by removing the
+largest surviving label. For 0≤j<n−1,
+
+    Pr(E_{j+1} | E_j) = (n−j−1)/(n−j) < 1.
+
+The product of these n−1 strictly subunit factors equals 1/n. This is
+inverse-polynomial. It fails the standard negligibility test, for
+example against 1/n². This construction even uses the same uniform
+input space as VMPC1. It tests the asserted numerical sufficiency, and
+does not presume E_j is the author's Φ_j.
+
+A constant upper bound c<1 independent of the stage and n would change
+the result. With at least a·n stages for a fixed a>0, the product is at
+most c^(an). In particular the reported 1/2 bound, if proved for the
+appropriate conditional factors, gives an exponentially small product.
+If the factors are survival probabilities conditional on all previous
+survival, this multiplication is the chain rule; independence is
+unnecessary. A statement about which efficient inversions the product
+controls is a separate premise.
+
+3. What happens if the factors are successive true entries?
+
+Fix S(x)=x+1 modulo n. Let Q=F_S(P)=P S P² for a uniform permutation P.
+For a reachable output y, write m_y=|F_S⁻¹(y)|. Conditional on the full
+public output Q=y, the sampled P is uniform on these m_y preimages.
+
+Fix any adaptive procedure that chooses the next entry to reveal from
+y and earlier answers. If it uses independent coins, fix them as well.
+Give it the true values at its requested positions. For a realized
+transcript let m_i count the preimages consistent with y and its first
+i answers. Then m_0=m_y, 1≤m_i≤m_{i−1}, and the conditional probability
+of the answer just received is m_i/m_{i−1}. The choice of the query
+supplies no further information once y, the coins and the prior answers
+are given. Multiplication through step t yields exactly m_t/m_y.
+Every answer whose conditional probability is at most 1/2 halves the
+number of survivors. If there are h such answers, then
+
+    2^h m_t ≤ m_y, hence 2^h ≤ m_y.                               (1)
+
+For example, if y has exactly one preimage, every true entry conditioned
+on y has probability one. Computing that entry can still be difficult.
+The probability is an information-theoretic quantity.
+
+The earlier written VMPC1 group-counting result gives
+E_P[m_{F_S(P)}] ≤ n p(n) ≤ n exp(3√n), with p(n) the partition number.
+An output admitting any such transcript with h≥r must have m_y≥2^r.
+Markov's inequality therefore gives the simultaneous bound
+
+    Pr_generated Q[any truthful transcript has h≥r]
+        ≤ min{1, n p(n) 2^(−r)}.                                  (2)
+
+It holds for all entry orders and all possible true preimages of a
+given output. For r=ceil(an) with fixed a>0, (2) vanishes exponentially.
+Thus the full-output, true-entry interpretation cannot supply a linear
+number of half-probability stages on typical VMPC1 instances. Events on
+rare runs, probabilities about guessed values or independent coins, and
+experiments involving a transformed instance need their own analysis.
+Source for the fixed-shift mean and its proof: VMPC-average-preimages.txt.
+
+A finite illustration connects this observation with the earlier seed
+result. At n=160000 the probability of any preimage requiring at most
+12800 seeds is below 2^(−237) (VMPC-expansion.txt). The probability of
+any true transcript with 2048 half-probability answers is below 2^(−128):
+n p(n) < 160000 × 3^1200 < 2^1920 in (2). Both conclusions hold on
+the same outputs except for a fraction at most the sum of these bounds.
+Many correct entries needed by the chain rules can coexist with few
+entries that are surprising once the whole output is given.
+
+4. What would let us test the actual reduction?
+
+One sufficient formulation would define an experiment for Φ and show
+how, from a polynomial-time inverter A with valid-preimage success
+s_A(n), to build a polynomial-time algorithm whose success in that
+experiment is non-negligible whenever s_A(n) is non-negligible. For
+example, at the same size a lower bound s_A(n)^d/q(n) would suffice for
+fixed d≥1 and a positive polynomial q. An upper bound for the same
+experiment must then apply to this constructed algorithm. This is an
+example of sufficient quantitative content. The posted April summary
+does not commit to that formula or to a particular reduction.
+
+It matters how the event is defined. For a simple test, suppose every
+successful run of every polynomial-time algorithm had to satisfy a
+predicate of P alone. A polynomial-time algorithm can ignore y, choose
+a uniformly random binary string of ceil(log₂(n!)) bits, and return the
+permutation of that rank if the rank is below n! (otherwise fail).
+Unranking by repeated division and list selection takes polynomial time.
+At every input P some coin string returns P itself. That hypothetical
+predicate would therefore hold at every P. This rules out a rare
+input-only predicate as a pointwise necessary condition under these
+quantifiers. It leaves open reductions triggered by non-negligible
+inverter success or using a witness, extra experiment or transcript.
+
+To evaluate Φ itself we would need its event and sample space, what the
+displayed conditions reveal to whom, and the reduction or coverage
+inequality relating success on any valid preimage to that event. None
+of those can be reconstructed from the visible blacked-out formula.
+
+5. A separate issue in the displayed one-way definition
+
+The general definition image correctly tests f(A(f(x)))=f(x). It
+displays an existential size N after quantifying over A, and describes
+C as a polynomial without displaying the usual universal quantifier on
+C. Standard strong one-wayness requires that for every efficient A and
+every positive polynomial C, success is below 1/C(N) at every sufficiently
+large N. A success sequence equal to 1 at even sizes and 2^(−N) at odd
+sizes illustrates why smallness at some arbitrarily large sizes does
+not imply eventual smallness. This compares quantifiers. It supplies no
+such inverter for VMPC1. Even an appropriately proved weaker statement
+excluding an always-successful polynomial-time inverter could imply
+P≠NP for the polynomially checkable, balanced inversion problem, by the
+usual prefix-extension search under P=NP.
+https://pieknafunkcja.pl/images/DefinitionFunction1.png
+https://eccc.weizmann.ac.il/resources/pdf/foc.pdf
+
+Verification
+
+VMPCStageProduct.lean checks the nested finite sets, positive shrinking
+counts and telescoping product in section 2 by exact integer arithmetic.
+VMPCFiberReveal.lean checks (1) for every nonincreasing list of survivor
+counts with at least one final survivor. The conditional-laws argument,
+the earlier VMPC moment bound, (2) and the scope of any reduction are
+written mathematics. check_phi_audit.py checks the counterexample
+numerically at n=2 through 100, every informative choice of next entry
+and every true answer on all 460 reachable outputs at n=6, and the
+integer comparison in the n=160000 illustration.
+
+From the workspace root run
+
+    lean -DwarningAsError=true VMPCStageProduct.lean
+    lean -DwarningAsError=true VMPCFiberReveal.lean
+    python3 check_phi_audit.py

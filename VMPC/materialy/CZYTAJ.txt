@@ -1,0 +1,61 @@
+Materiały do analizy VMPC1 i publicznej zapowiedzi dowodu P ≠ NP
+
+Wariant VMPC1 ma postać Q = P ∘ S ∘ P², gdzie S(i) = i+1 modulo n.
+P jest permutacją wybraną jednostajnie ze zbioru n! możliwości.
+Przy zadanym Q odwrócenie oznacza znalezienie dowolnej poprawnej
+permutacji R spełniającej R ∘ S ∘ R² = Q.
+
+Jak odtworzyć główne rachunki
+
+Rozpakuj archiwum i przejdź do katalogu z tym plikiem.
+Python 3 używa wyłącznie biblioteki standardowej. Uruchom:
+
+    python3 sprawdz_przyklady.py
+    python3 check_phi_audit.py
+    python3 check_expansion_margin.py
+    python3 check_expansion_model.py
+
+Pierwszy program potwierdza, że hipotetyczny rozkład kosztów ma zadaną
+średnią, chociaż dla n=256 aż 255/256 wejść mieści się w budżecie n².
+Sprawdza też iloczyn (n−1)/n · (n−2)/(n−1) · … · 1/2 = 1/n oraz
+przelicza wybrane wiersze ze zbioru pomiarów SAT. Drugi program
+weryfikuje liczbę zgodnych permutacji podczas ujawniania kolejnych
+wpisów na wszystkich 460 osiągalnych wyjściach przy n=6. Dwa ostatnie
+dotyczą ograniczenia rozmiaru zbioru początkowego w modelu łańcuchowym.
+
+Weryfikacja formalna
+
+Pliki .lean sprawdzono przy użyciu Lean 4.36.0 i jego biblioteki
+standardowej. Mathlib nie jest potrzebny. Po zainstalowaniu tej wersji
+Lean sprawdź wersję i dowody. W terminalu zgodnym z sh wykonaj:
+
+    lean --version
+    for plik in *.lean; do
+      lean -DwarningAsError=true "$plik" || exit 1
+    done
+
+Brak komunikatu błędu i kod zakończenia zero oznaczają akceptację.
+VMPCMeanCost.lean weryfikuje tożsamość dla średniej, liczebność grupy
+mieszczącej się w budżecie i wybrane własności przykładu z bitem
+rozróżniającym dwie klasy wejść. VMPCStageProduct.lean sprawdza
+liczności zdarzeń i tożsamość iloczynu przez mnożenie krzyżowe.
+Treść matematyczną wniosków o VMPC i szczegóły źródłowe omawia witryna.
+
+O plikach
+
+Opracowania stron „Analiza” oraz „Wyniki” przedstawiają wnioski po
+polsku. Pliki VMPC-*.txt zachowują wcześniejszy angielski opis
+wyprowadzeń, założeń i zakresu formalizacji. Zaktualizowano w nich
+lokalne ścieżki. Pliki .lean zawierają definicje i twierdzenia Lean.
+Skrypty .py wykonują obliczenia, a cztery pliki .c służą do zliczania
+własności kombinatorycznych. Surowe tabele *-data.txt i
+local-feature-counts.txt zapisują wyniki skończonych doświadczeń.
+Komentarze i nazwy w historycznych plikach mają oryginalną pisownię.
+Pomiary wraz z interpretacją są też dostępne po polsku w pomiary.txt.
+
+Plik SHA256SUMS zawiera sumy kontrolne wszystkich pozostałych plików
+merytorycznych paczki. W tym katalogu można je sprawdzić poleceniem:
+
+    shasum -a 256 -c SHA256SUMS
+
+W systemie z narzędziami GNU odpowiednikiem jest „sha256sum -c SHA256SUMS”.

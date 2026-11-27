@@ -1,0 +1,298 @@
+VMPC1 shift-aware features: fixed points of Q S⁻¹ keep a 3/2 advantage
+23 November 2026
+
+RESULT IN BRIEF
+
+Features that use the fixed shift S can keep a relative advantage in
+predicting an edge of the hidden cycle. This is unlike every shift-blind
+feature studied in VMPC-single-cycle-filter.txt. The simplest example is
+the shifted output H₀ = Q S⁻¹ fixing the label x, equivalently Q(x−1) = x.
+For every n ≥ 5, exactly,
+
+    Pr(H₀(x) = x)          = (n² − 3n + 4) / (n(n−1)(n−2))    ≈ 1/n
+    Pr(H and H₀(x) = x)    = (3n − 7) / (n(n−1)(n−2))         ≈ 3/n²
+    Pr(H | H₀(x) = x) / Pr(H) = n(3n−7) / (2(n² − 3n + 4)) = 3/2 + 1/n + O(n⁻²).
+
+Here H is the event Q(x) = T(x), with Pr(H) = 2/n. The ratio is 1.554 at
+n = 10, 1.510 at n = 100 and tends to 3/2.
+
+The mechanism is a visible fixed point. H is the union of two events:
+P fixes x (probability 1/n), and x lies in a 3-cycle of P (also 1/n). When
+P fixes x, H₀ fixes x exactly when P² fixes x−1. That has probability
+2/(n−1), twice the background rate, so a fixed point of H₀ doubles the
+posterior probability that P fixes x. A 3-cycle through x whose other two
+labels are far from x leaves no local signature. 3-cycles that use labels
+next to x do leave one, but they are rarer and matter only at smaller
+coverage.
+
+Longer patterns strengthen the signal. Suppose H₀ fixes the w consecutive
+labels x−w+1, ..., x. To leading order the run then multiplies the odds that
+P fixes x by w+1, and the hit ratio tends to (w+2)/2, at coverage of order
+n⁻ʷ. This is exact for w = 1, given by exact formulas fitted to
+enumeration for w = 2, and matches exhaustive counts through n = 14 for
+w ≤ 6.
+
+At coverage of order n⁻², two other patterns reach the same limit 2. Both
+add one condition to H₀(x) = x: either Q(x) = x−2, or Q(x+1) = x−1. The
+3-cycles x → x−2 → x−1 → x and x → x−1 → x+1 → x force these patterns
+outright. An exhaustive scan at n = 9 covered every pair of conditions
+Q(y) = z with y and z within 3 of x. The two patterns and the length-2 run
+have the three largest hit ratios, well ahead of the rest.
+
+The value of Q(x) by itself carries no persistent advantage. Its exact law
+gives hit ratio 0 when Q(x) = x and 1 + O(1/n) for every other value. An
+exhaustive scan paired each value of Q(0) with the hit at every label
+within 3 of 0. Only two pairs had a ratio more than 2/n away from 1 at
+each of n = 12, 13 and 14: the forced miss, and the H₀-fixed-point pairing
+above. The other deviations shrink like 1/n in the data.
+
+Absolute rates stay small. The joint "accept and hit" rate is about 3/n²
+for the fixed-point feature and about (w+2)/n^(w+1) for runs. These results
+concern edge prediction for the planted P. Inversion succeeds with any
+valid preimage, and VMPC one-wayness remains open.
+
+1. MODEL AND NOTATION
+
+P is uniform on the n! permutations of 0..n−1,
+S(x) = x+1 mod n, composition is right to left, Q = P S P², T = P S P⁻¹ and
+Q = T P³. H (at x) means Q(x) = T(x), equivalently P³(x) = x. Write A for
+P(x) = x and B3 for "x lies in a 3-cycle of P", so H is the disjoint union
+of A and B3, each of probability 1/n for n ≥ 3. H₀ = Q S⁻¹ is the shifted
+output of VMPC-shift-control.txt, so H₀(y) = Q(y−1).
+
+R_w is the event that H₀ fixes x−w+1, ..., x, equivalently Q(y) = y+1 for
+y = x−w, ..., x−1. R_1 is the event H₀(x) = x. Rotating by powers of S
+preserves the model, so every statement below holds at any x; the
+computations take x = 0.
+
+2. RESULTS
+
+Theorem F (the value of Q(x)). For n ≥ 5 and the offset d = Q(x) − x mod n:
+    Pr(d) = (n−2)/(n(n−1))                 for d = 0 and d = −1,
+    Pr(d) = (n² − 3n + 4)/(n(n−1)(n−2))    for every other d;
+    Pr(H and d) = 0                                   for d = 0,
+                = (2n − 5)/(n(n−1)(n−2))              for d = −1,
+                = 2/(n(n−1))                          for d = 1,
+                = (2n² − 10n + 13)/(n(n−1)(n−2)(n−3)) for 2 ≤ d ≤ n−2.
+The hit ratios are 0, then n(2n−5)/(2(n−2)²) = 1 + 3/(2n) + O(n⁻²), then
+n(n−2)/(n²−3n+4) = 1 + 1/n + O(n⁻²), and 1 + 1/n + O(n⁻²) for the rest.
+
+Theorem G (fixed points of H₀). For n ≥ 5:
+    Pr(R_1)          = (n² − 3n + 4)/(n(n−1)(n−2)),
+    Pr(R_1 and A)    = 2/(n(n−1)),
+    Pr(R_1 and B3)   = (n − 3)/(n(n−1)(n−2)),
+    Pr(R_1 and H)    = (3n − 7)/(n(n−1)(n−2)).
+So Pr(A | R_1) = 2(n−2)/(n²−3n+4), about 2/n, and
+Pr(H|R_1)/Pr(H) = n(3n−7)/(2(n²−3n+4)), which tends to 3/2.
+
+Proposition R (runs, leading order). For fixed w ≥ 1, as n → ∞:
+    Pr(R_w) = n⁻ʷ (1 + O(1/n)),
+    Pr(R_w and A) = (w+1) n^−(w+1) (1 + O(1/n)),
+    Pr(R_w and B3) = n^−(w+1) (1 + O(1/n)),
+hence Pr(H | R_w)/Pr(H) → (w+2)/2. For w = 2 the counts fit
+    #R_2            = (n−5)! (n³ − 9n² + 30n − 47),
+    #(R_2 and A)    = (n−4)! (3n − 11),
+    #(R_2 and H)    = (n−5)! (4n² − 35n + 85),
+on every size 8 ≤ n ≤ 14, with 3 to 5 sizes beyond those used to fit. They
+give the ratio n(4n²−35n+85)/(2(n³−9n²+30n−47)), which tends to 2. For
+w = 3, #R_3 = (n−7)! (n⁴ − 18n³ + 132n² − 532n + 1064) and
+#(R_3 and A) = (n−6)! (4n² − 43n + 121) fit the same sizes. These fitted
+formulas are conjectures beyond n = 14.
+
+Proposition P (pairs, leading order). Let F_1 be the event that H₀(x) = x
+and Q(x) = x−2, and F_2 the event that H₀(x) = x and Q(x+1) = x−1. Then
+Pr(F_i) = n⁻² (1 + O(1/n)) and Pr(F_i and H) = 4 n⁻³ (1 + O(1/n)), so the
+hit ratio tends to 2. The counts fit, on every size 8 ≤ n ≤ 14 with 3 or 4
+sizes to spare,
+    #F_1 = #F_2     = (n−5)! (n³ − 9n² + 31n − 46),
+    #(F_1 and H)    = (n−5)! (4n² − 33n + 72),
+    #(F_2 and H)    = (n−5)! (4n² − 33n + 71).
+These are conjectures beyond n = 14. F_1 and F_2 have equal coverage at
+every size checked; no symmetry explaining this has been identified.
+
+Remark (coverage). Fix a window of labels around x and record, for each y
+in it, Q(y) − x when it lies within a fixed distance of x and "far"
+otherwise. Under both the unconditional law and the law given H, all
+values are far except with probability O(1/n). So the total-variation
+distance between the two laws of this local view is O(1/n). Filters on
+the local view with coverage much larger than 1/n therefore gain nothing
+asymptotically. Theorem G shows that a single value of coverage about 1/n
+can still keep a constant ratio. This sketch is written, not checked
+numerically.
+
+3. VALUES
+
+Theorem G, exact:
+      n   n·Pr(R_1)   Pr(H|R_1)/Pr(H)   n·Pr(A|R_1)
+     10     1.0278        1.5541          2.1622
+     14     1.0128        1.5506          2.1266
+     20     1.0058        1.5407          2.0930
+    100     1.0002        1.5097          2.0198
+   1000     1.0000        1.5010          2.0020
+
+Runs at n = 14, exhaustive; limits from Proposition R in parentheses:
+      w   Pr(H|R_w)/Pr(H)    n·Pr(A|R_w)    n·Pr(B3|R_w)
+      1     1.551 (1.5)      2.13 (2)       0.97 (1)
+      2     1.961 (2.0)      3.21 (3)       0.71 (1)
+      3     2.349 (2.5)      3.99 (4)       0.71 (1)
+      4     2.669 (3.0)      4.72 (5)       0.62 (1)
+      5     3.063 (3.5)      5.52 (6)       0.60 (1)
+      6     3.269 (4.0)      6.07 (7)       0.47 (1)
+Longer runs converge more slowly; their coverage at n = 14 is
+n⁻ʷ times 1.01, 1.10, 1.35, 1.78, 2.55 and 4.19.
+
+Patterns at coverage n⁻², hit ratio Pr(H|·)/Pr(H). The values for n ≤ 14
+are exhaustive; those for n = 100 and 1000 come from the fitted formulas.
+      n      R_2      F_1      F_2
+      9    1.897    1.912    1.893   (next pair in the scan: 1.736)
+     10    1.912    1.951    1.937   (next: 1.703)
+     14    1.961    2.016    2.011
+    100    2.004    2.014    2.014
+   1000    2.000    2.002    2.002
+
+4. DERIVATIONS
+
+4.1 Theorem F. Take x = 0. Write a = P(0), b = P(a) = P²(0) and c = b+1,
+so Q(0) = P(c), and H holds exactly when P(b) = 0. The cases are:
+  - a = 0 (probability 1/n). Then Q(0) = P(1), uniform on the nonzero
+    labels, and H holds.
+  - a ≠ 0 and b = 0 (a 2-cycle). Then H fails. If a = 1 then Q(0) = 0;
+    otherwise Q(0) = P(1) is uniform off {0, a}.
+  - a ≠ 0 and b ∉ {0, a}. Split by c.
+      - If c = 0 (b = n−1), then Q(0) = a.
+      - If c = a (b = a−1), then Q(0) = a−1.
+      In both, P(b) is uniform off {a, b}, so H has conditional
+      probability 1/(n−2).
+      - Otherwise Q(0) = P(c) and P(b) are values at two new points,
+        uniform over ordered pairs of distinct values off {a, b}.
+Counting the pairs (a, b) in each case gives the formulas.
+
+4.2 Theorem G. Take x = 0. R_1 is Q(−1) = 0, that is
+P²(−1) + 1 = P⁻¹(0). By rotation Pr(R_1) = Pr(Q(0) = 1), from Theorem F.
+  - On A, P⁻¹(0) = 0, so R_1 holds exactly when P² fixes −1 (Lean:
+    fixed_state_iff). Given A, −1 lies in a cycle of length 1 or 2 with
+    probability 2/(n−1).
+  - On B3, with 3-cycle 0 → a → b → 0, R_1 means P²(−1) = b − 1. There
+    are three sub-cases.
+      - −1 = a forces b = 1: one 3-cycle.
+      - −1 = b forces a = −2: one 3-cycle.
+      - Otherwise P(−1) = e and P(e) = b − 1 for a new label e. There are
+        (n−3)(n−4)(n−5) admissible (a, b, e), each with probability
+        1/(n(n−1)(n−2)(n−3)(n−4)).
+    Together, Pr(R_1 and B3) = (n−3)/(n(n−1)(n−2)).
+
+4.3 Proposition R. Process the conditions Q(y) = y+1 for y = −1, −2, ...,
+−w in order. Call the state before y "fixed" when P(y+1) = y+1 and "free"
+otherwise. Lean checks the deterministic transitions in
+VMPCShiftAware.lean:
+  - In the fixed state, the condition at y holds exactly when P² fixes y
+    (fixed_state_iff). This happens either through P(y) = y, so the next
+    state is fixed, or through a 2-cycle at y, so the next state is free.
+    Each route costs one coincidence, about 1/n.
+  - In the free state, the condition is a single coincidence
+    P²(y) = P⁻¹(y+1) − 1. It forces P(y) ≠ y (free_state), so the next
+    state is free.
+Given A the first state is fixed. The leading configurations are then w+1
+paths: k fixed-point steps, then at most one 2-cycle step, then free steps,
+for k = 0..w. Each path costs w coincidences, giving
+Pr(R_w | A) ≈ (w+1) n⁻ʷ. Without A every state is free, giving n⁻ʷ, and
+B3 adds no local structure. Each further coincidence costs another factor
+O(1/n). The number of configurations is bounded in terms of w, so all
+other configurations are of lower order. This standard coincidence-
+counting bound is written as a sketch; its explicit constants are not
+worked out. Exact counts through n = 14 agree with the leading terms: the
+fitted leading coefficients are 1, w+1 and w+2.
+
+4.4 Proposition P. Take x = 0. Each pattern needs two coincidences
+unconditionally, so its coverage is about n⁻². Count the leading
+configurations with H, which need three coincidences:
+  - P fixes 0, contributing 2 n⁻³. Then H₀(0) = 0 needs P² to fix −1, at
+    probability 2/n. The second condition is an independent coincidence:
+    given P(0) = 0, Q(0) = P(1) and Q(1) = P(P²(1)+1) are generic.
+  - A 3-cycle through 0 with far labels, contributing n⁻³: both
+    conditions are generic coincidences.
+  - One specific near 3-cycle, contributing n⁻³: it forces both conditions
+    deterministically.
+      - For F_1 it is 0 → −2 → −1 → 0 (Lean: near_cycle_left). It gives
+        Q(−1) = P(S(P(0))) = P(−1) = 0 and Q(0) = P(S(P(−2))) = P(0) = −2.
+      - For F_2 it is 0 → −1 → 1 → 0 (Lean: near_cycle_split). It gives
+        Q(−1) = 0 and Q(1) = −1.
+The total is 4 n⁻³, so Pr(H | F_i) ≈ 4/n and the ratio tends to 2. The run
+R_2 reaches 4 n⁻³ in a different way: 3 from P fixing 0, as in 4.3, and 1
+from a far 3-cycle. The error terms are as in 4.3. The fitted leading
+coefficients (1 and 4) agree.
+
+4.5 Rotation and the cross table. Rotation gives Pr(H at 1 and Q(0) = 1) =
+Pr(H and R_1), so the H₀-fixed-point feature appears in the cross table as
+the pair (u, d) = (1, 1). Theorem F supplies the row u = 0.
+
+5. STATUS: WHAT IS CHECKED HOW
+
+Lean (VMPCShiftAware.lean, standalone, standard library):
+  - fixed_state_iff: if P fixes S(u), then Q(u) = S(u) ⟺ P²(u) = u.
+  - run_step and free_state: a fixed point at u together with the
+    condition at u forces a fixed point at S(u).
+  - fixed_pair: fixed points at u and S(u) give the condition at u.
+  - fixed_hit: a fixed point gives P³(x) = x.
+  - near_cycle_left and near_cycle_split: the two near 3-cycles force their
+    pairs of conditions.
+These are function-level statements with no probability. The check script
+also re-checks them by exhaustive enumeration for 3 ≤ n ≤ 7.
+
+Written derivations, not formalized:
+  - the case analyses of 4.1 and 4.2;
+  - the leading-order arguments of 4.3 and 4.4, and their error bound, a
+    sketch with constants not worked out;
+  - the coverage remark of section 2.
+
+Finite computation, supporting only:
+  - exhaustive censuses for 5 ≤ n ≤ 14 (Python n ≤ 9, census_shift_features.c
+    for 8 ≤ n ≤ 14, agreeing at n = 8 and 9);
+  - Theorems F and G match exactly at every size;
+  - the fitted formulas for R_2, R_3, F_1 and F_2, and their leading
+    coefficients;
+  - the cross-table scan for hits within distance 3;
+  - the pair scan at n = 9, which the script asserts, and at n = 10, an
+    exploratory run not in the script;
+  - the run ratios for w ≤ 6.
+
+6. INTERPRETATION AND NEXT QUESTIONS
+
+The fixed shift makes fixed points of P locally visible through
+H₀ = Q S⁻¹. VMPC-shift-control.txt showed that H₀ agrees with P at S(y)
+exactly when P² fixes y. Combined with P fixing the next label, that
+agreement turns into a fixed point of H₀. A fixed point of P at x is half
+of the hit event H at x. The other half is 3-cycles through x. These are
+visible only when their labels lie next to x, which costs another factor
+1/n. So the best single local condition found is H₀(x) = x, with ratio 3/2.
+At coverage n⁻² the best patterns found reach 2. Runs of fixed points of
+H₀ give any constant ratio at polynomially smaller coverage.
+
+This does not move the inversion question. The signal raises the
+probability of single edges that are already rare. Since P has one fixed
+point on average, only about 2/n fixed points of P per output are flagged
+by H₀. It does show that the shift-blind conclusions do not carry over to
+features that use S. It also identifies fixed points of P and P² as the
+locally visible objects.
+
+Open:
+  - a complete proof of Proposition R with explicit error terms, and proofs
+    or corrections of the fitted w = 2 and 3 formulas;
+  - global shift-aware statistics, such as the fixed points and short
+    cycles of H₀ or of S⁻¹Q, and their joint law with the fixed points of P;
+  - whether shift-aware rules can beat, in expectation, the two correct
+    hidden edges that Q already gives, rather than only raising the hit rate
+    on a small accepted set.
+
+7. REPRODUCTION
+
+From the directory containing these files:
+
+    lean -DwarningAsError=true VMPCShiftAware.lean
+    python3 check_shift_features.py      # about 3 s
+
+The script embeds the census rows for 8 ≤ n ≤ 14. To regenerate them
+(n = 13 takes about 3 s and n = 14 about 41 s on 14 cores):
+
+    cc -O2 -o census_shift_features census_shift_features.c -lpthread
+    ./census_shift_features 14

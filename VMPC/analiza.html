@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5"><title>Analiza twierdzeń Bartosza Żółtaka · VMPC / Raport</title>
+<meta name="description" content="Dwa kontrprzykłady do publicznych wniosków o jednokierunkowości VMPC i pytania o zdarzenie Φ."><link rel="icon" type="image/png" href="assets/znak.png"><link rel="stylesheet" href="assets/raport.css"></head>
+<body><a class="skip" href="#tresc">Przejdź do treści</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="VMPC. Strona główna"><img src="assets/znak.png" width="32" height="32" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><nav aria-label="Nawigacja główna"><a href="index.html">Przegląd</a><a href="analiza.html" aria-current="page">Analiza twierdzeń</a><a href="wyniki.html">Wyniki badań</a><a href="materialy.html">Materiały</a></nav></div></header>
+<main id="tresc" tabindex="-1"><div class="wrap article-wrap"><header class="article-intro">
+<p class="kicker">Analiza twierdzeń</p>
+<h1>Czy z argumentów Żółtaka wynika P ≠ NP?</h1>
+<p>W kwietniu 2026 r. Bartosz Żółtak ogłosił, że udowodnił jednokierunkowość VMPC i tym samym rozstrzygnął problem P kontra NP. Dwa wnioski z jego publicznych objaśnień można sprawdzić już dziś. Oba mają kontrprzykłady. Osobnej oceny wymaga główny argument rękopisu, oparty na zdarzeniu oznaczonym literą Φ.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/postepy/#080426">Ogłoszenie autora z 8 kwietnia 2026 r.</a></p>
+</header><div class="article-grid"><aside class="toc"><nav aria-label="Spis treści podstrony"><p class="kicker">Na tej stronie</p><a href="#definicja">Co znaczy odwrócić VMPC?</a><a href="#srednia">Czy ogromny średni koszt oznacza rzadki sukces?</a><a href="#iloczyn">Jak szybko maleje iloczyn prawdopodobieństw?</a><a href="#redukcja">Gdzie w dowodzie pojawia się zdarzenie Φ?</a><a href="#wniosek">Dlaczego stawką jest P kontra NP?</a></nav></aside><article class="article-body">
+<section class="prose" id="definicja">
+<h2>Co znaczy odwrócić VMPC?</h2>
+<p>Wyobraźmy sobie potasowaną talię z kartami ponumerowanymi od 0 do <i>n</i> − 1. Jej kolejność zapisujemy jako permutację <i>P</i>. Losujemy każdą kolejność z jednakowym prawdopodobieństwem. W wariancie VMPC1 reguła przestawia te liczby według wzoru</p>
+<p class="formula"><i>Q</i>(<i>x</i>) = <i>P</i>((<i>P</i>(<i>P</i>(<i>x</i>)) + 1) mod <i>n</i>).</p>
+<p>Algorytm dostaje całą tabelę <i>Q</i>. Wygrywa, gdy poda dowolną permutację, która po zastosowaniu tej samej reguły daje dokładnie <i>Q</i>. Kilka różnych permutacji może dawać ten sam wynik. Każdą poprawną odpowiedź łatwo sprawdzić, obliczając wszystkie wartości wzoru.</p>
+<p><strong>Silna jednokierunkowość</strong> wymaga, by każdy algorytm o wielomianowym czasie działania miał znikome prawdopodobieństwo sukcesu. „Znikome” ma tu dokładny sens. Dla każdego ustalonego dodatniego całkowitego <i>k</i>, od pewnego rozmiaru <i>n</i>, szansa sukcesu musi być mniejsza niż 1/<i>n</i><sup><i>k</i></sup>. Prawdopodobieństwo obejmuje zarówno losowanie permutacji, jak i losowe wybory algorytmu. Wynik dla pojedynczego rozmiaru, choćby <i>n</i> = 256, opisuje tylko ten rozmiar.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/definicja.php">Definicja VMPC u autora</a> · <a href="https://www.cambridge.org/core/books/abs/foundations-of-cryptography/computational-difficulty/C35EA023369910A6A2577673E59F1D59">Oded Goldreich, definicje jednokierunkowości, rozdział 2</a></p>
+<details>
+<summary>Dlaczego istotne są słowa „od pewnego rozmiaru”?</summary>
+<p>Na ilustracji z formalną definicją autor zapisuje „dla każdego algorytmu A istnieje rozmiar N”. Standardowa silna jednokierunkowość wymaga odpowiedniej granicy dla każdego dodatniego wielomianu i wszystkich dostatecznie dużych rozmiarów. Różnicę widać na przykładzie hipotetycznej szansy sukcesu równej 1 przy rozmiarach parzystych i 2<sup>−<i>n</i></sup> przy nieparzystych. Dowolnie dużych rozmiarów z małą szansą jest nieskończenie wiele, a mimo to na wszystkich rozmiarach parzystych sukces jest pewny. To uwaga o zapisie definicji. Znaczenie dla zapowiedzianego dowodu zależy od tego, jakie twierdzenie rzeczywiście wyprowadzono.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/images/DefinitionFunction1.png">Formalna definicja autora (ilustracja)</a></p>
+</details>
+</section>
+<section class="prose" id="srednia">
+<h2>Czy ogromny średni koszt oznacza rzadki sukces?</h2>
+<p>Na stronie z definicją Żółtak szacuje średni koszt odwrócenia VMPC na <i>K</i> = <i>n</i>! / (7<i>n</i>/8)! dla rozmiarów podzielnych przez osiem. Trafnie zauważa, że ten wzór rośnie szybciej od każdego ustalonego wielomianu. Przejście od tempa wzrostu średniej do jednokierunkowości wymaga dodatkowego uzasadnienia. Już w artykule z FSE 2004 autor przypisywał swój szacunek najwydajniejszej znanej mu metodzie. Dolne ograniczenie kosztu wszystkich metod wskazywał jako problem otwarty.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/definicja.php">Strona autora z szacunkiem kosztu</a> · <a href="https://www.vmpcfunction.com/vmpc.pdf">Żółtak, artykuł z FSE 2004, streszczenie i wstęp (PDF)</a></p>
+<h3>Ta sama średnia, szybki wynik w 255 przypadkach na 256</h3>
+<p>Można zbudować przykład dokładnie na przestrzeni permutacji użytej przez autora. Weźmy <i>n</i> ≥ 24 podzielne przez osiem i przyjmijmy budżet <i>b</i> = <i>n</i>². Wtedy <i>K</i> &gt; <i>b</i>. Rozważmy następujący hipotetyczny koszt <i>T</i> dla wylosowanej permutacji.</p>
+<ul>
+<li>Jeśli pierwsza karta ma numer różny od zera, koszt wynosi <i>b</i>. Tak dzieje się z prawdopodobieństwem (<i>n</i> − 1)/<i>n</i>.</li>
+<li>Jeśli pierwsza karta ma numer zero, koszt wynosi <i>b</i> + <i>n</i>(<i>K</i> − <i>b</i>). Tak dzieje się z prawdopodobieństwem 1/<i>n</i>.</li>
+</ul>
+<p class="formula">E[<i>T</i>] = ((<i>n</i> − 1)<i>b</i> + <i>b</i> + <i>n</i>(<i>K</i> − <i>b</i>)) / <i>n</i> = <i>K</i>.</p>
+<p>Rzadki, bardzo kosztowny przypadek podnosi średnią dokładnie do wartości podanej przez autora. Przy <i>n</i> = 256 aż 255/256 permutacji mieści się jednak w budżecie <i>n</i>². Przy rosnącym <i>n</i> odsetek takich przypadków zbliża się do 100%. Przypisaliśmy permutacjom te koszty wyłącznie po to, by sprawdzić wnioskowanie ze średniej. Znalezienie algorytmu odwracającego VMPC o takim rozkładzie kosztów pozostaje odrębnym zadaniem.</p>
+<p><strong>Co sprawdził Lean?</strong> Dla dowolnych parametrów naturalnych <i>n</i> &gt; 0 i <i>K</i> &gt; <i>b</i> suma kosztów w tabeli wynosi <i>nK</i>, a dokładnie <i>n</i> − 1 z jej <i>n</i> pozycji mieści się w budżecie. Zastosowanie do permutacji wynika z tego, że każda z <i>n</i> kart równie często zajmuje pierwszą pozycję.</p>
+<p class="source-links"><a href="materialy/VMPCMeanCost.lean">Formalizacja kosztów w Lean</a></p>
+<details>
+<summary>A gdyby chodziło o najlepszy możliwy algorytm?</summary>
+<p>Załóżmy, że dla pewnej łatwej do obliczenia rodziny funkcji <i>g</i> każdy algorytm, który zawsze znajduje przeciwobraz, ponosi średnio koszt superwielomianowy. Dodajmy do wejścia niezależny bit, który z jednakową szansą przyjmuje wartość 0 lub 1. Określa on sposób działania nowej funkcji. Dla bitu 0 funkcja zwraca parę (0, <i>x</i>), dla bitu 1 parę (1, <i>g</i>(<i>x</i>)). Szybki algorytm zwraca widoczne wejście przy bicie 0 i poddaje się przy bicie 1. Osiąga zatem sukces z prawdopodobieństwem ½.</p>
+<p>Każdy algorytm odwracający nową funkcję we wszystkich przypadkach musiałby radzić sobie również z gałęzią 1. Wielomianowa średnia dla całej funkcji dawałaby w tej gałęzi średnią najwyżej dwukrotnie większą i pozwalałaby odwracać <i>g</i>. Tak więc przy przyjętym założeniu trudne średnio pełne odwracanie współistnieje z łatwym sukcesem na połowie wejść. Lean sprawdza działanie obu gałęzi. Rozumowanie o średnim czasie jest pisemne.</p>
+</details>
+</section>
+<section class="prose" id="iloczyn">
+<h2>Jak szybko maleje iloczyn prawdopodobieństw?</h2>
+<p>W lutym 2026 r. Żółtak opisał iloczyn prawdopodobieństw warunkowych. Liczba czynników ma rosnąć liniowo z rozmiarem permutacji, a każdy czynnik ma być mniejszy od ½. Autor dodał w nawiasie, że dla jednokierunkowości wystarczyłoby, gdyby czynniki były mniejsze od 1. Ten słabszy warunek można sprawdzić bez znajomości rękopisu.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/postepy/#020226">Wpis autora z 2 lutego 2026 r.</a></p>
+<p>Wylosujmy jedną z <i>n</i> etykiet. Możemy użyć numeru pierwszej karty z tej samej losowej permutacji. W każdym kroku skreślamy największą z pozostałych etykiet. Pytamy, jaka jest szansa, że nasza etykieta nadal pozostaje na liście, skoro przetrwała poprzednie kroki. Po skreśleniu pierwszej etykiety ta szansa wynosi (<i>n</i> − 1)/<i>n</i>, po następnym skreśleniu (<i>n</i> − 2)/(<i>n</i> − 1), i tak dalej. Po <i>n</i> − 1 krokach zostaje jedna etykieta.</p>
+<p class="formula">(<i>n</i> − 1)/<i>n</i> × (<i>n</i> − 2)/(<i>n</i> − 1) × … × ½ = 1/<i>n</i>.</p>
+<p>Każdy czynnik jest mniejszy od jedności. Po skróceniu ułamków otrzymujemy 1/<i>n</i>, czyli prawdopodobieństwo większe niż 1/<i>n</i>² dla każdego <i>n</i> &gt; 1. Tym samym warunek podany w nawiasie dopuszcza nieznikome prawdopodobieństwo. Lean potwierdza liczbę pozostałych etykiet na każdym etapie i dokładną wartość końcowego iloczynu.</p>
+<p class="source-links"><a href="materialy/VMPCStageProduct.lean">Formalizacja iloczynu w Lean</a></p>
+<p><strong>Mocniejszy warunek działa.</strong> Jeżeli co najmniej <i>an</i> czynników jest ograniczonych z góry przez ½ dla stałej <i>a</i> &gt; 0, to iloczyn wynosi najwyżej 2<sup>−<i>an</i></sup>. Niezależność etapów jest zbędna, jeśli na każdym kroku prawdopodobieństwo obliczono pod warunkiem zajścia wszystkich poprzednich etapów. Pozostaje ustalić, którego zdarzenia dotyczy to oszacowanie i jak wiąże się ono z odwróceniem VMPC.</p>
+</section>
+<section class="prose" id="redukcja">
+<h2>Gdzie w dowodzie pojawia się zdarzenie Φ?</h2>
+<p>Kwietniowy opis mówi, że dysponując wydajnym algorytmem odwracającym VMPC, można byłoby w czasie wielomianowym doprowadzić do zdarzenia Φ. W języku teorii złożoności taki krok można uzasadnić przez <em>redukcję</em>. Z jednego algorytmu buduje się drugi i wykazuje związek między ich szansami powodzenia. Nowy algorytm może wykonywać inne operacje lub korzystać z dodatkowego losowania.</p>
+<p>Do sprawdzenia tego kroku potrzebne są trzy informacje.</p>
+<ol>
+<li>Jak zdefiniowano Φ? Co jest losowane i co algorytm może obserwować?</li>
+<li>Pod jakimi dokładnie warunkami oblicza się kolejne prawdopodobieństwa? We wzorze udostępnionym w lutym część warunków jest zasłonięta.</li>
+<li>W jaki sposób znalezienie <em>dowolnego</em> poprawnego przeciwobrazu z nieznikomą szansą daje algorytm wywołujący Φ również z nieznikomą szansą?</li>
+</ol>
+<p>Na przykład dla szansy odwrócenia <i>s</i>(<i>n</i>) wystarczyłoby wykazać, że nowy algorytm osiąga Φ z prawdopodobieństwem co najmniej <i>s</i>(<i>n</i>)<sup>2</sup>/<i>n</i>. To nasz przykład dostatecznej zależności. Autor nie podaje takiego wzoru w kwietniowym wpisie. W listopadzie omawia zmiany w twierdzeniach składających się na dowód. Dostępne opisy nadal nie pozwalają odtworzyć całej redukcji.</p>
+<p class="source-links"><a href="https://pieknafunkcja.pl/postepy/#080426">Opis redukcji z 8 kwietnia</a> · <a href="https://pieknafunkcja.pl/postepy/#101126">Stan prac z 10 listopada</a></p>
+<p>Sprawdziliśmy jedną konkretną interpretację etapów. Po ujawnieniu pełnego wyniku <i>Q</i> przyjmijmy, że każdy etap odsłania jedną prawdziwą wartość <i>P</i>(<i>x</i>). Odpowiedź o prawdopodobieństwie najwyżej ½ zmniejsza wówczas co najmniej o połowę liczbę przeciwobrazów zgodnych z dotychczasowymi odpowiedziami. Po <i>h</i> takich odpowiedziach musi pozostać przynajmniej jeden, więc na początku musiało ich być co najmniej 2<sup><i>h</i></sup>. W połączeniu z naszym oszacowaniem liczby przeciwobrazów wyklucza to liniowo wiele takich odpowiedzi na typowych wynikach VMPC1. Zastosowanie tego wniosku do Φ wymagałoby potwierdzenia, że autor definiuje etapy właśnie w ten sposób.</p>
+<p class="source-links"><a href="materialy/VMPCFiberReveal.lean">Formalizacja nierówności dla liczby przeciwobrazów</a> · <a href="wyniki.html">Wyniki dla VMPC1 i zakres ich weryfikacji</a></p>
+</section>
+<section class="prose" id="wniosek">
+<h2>Dlaczego stawką jest P kontra NP?</h2>
+<p>Klasa P obejmuje pytania z odpowiedzią „tak” lub „nie”, które można rozstrzygnąć w czasie wielomianowym. W klasie NP dla każdej odpowiedzi „tak” istnieje świadectwo o długości wielomianowej, którego poprawność można w takim czasie sprawdzić. Pytanie P = NP dotyczy tego, czy możliwość szybkiego sprawdzenia świadectwa zawsze daje możliwość szybkiego rozstrzygnięcia pytania.</p>
+<p>Gdyby P = NP, moglibyśmy w czasie wielomianowym rozstrzygnąć, czy częściowo wypełnioną tabelę przeciwobrazu da się uzupełnić tak, by dawała zadany wynik <i>Q</i>. Ten problem decyzyjny należy do NP, bo znając kompletne rozwiązanie, można je szybko sprawdzić. Zaczynając od pustej tabeli, wpisywalibyśmy na kolejne miejsca wartości, po których wciąż istnieje poprawne dokończenie. Wystarczy wielomianowo wiele pytań, by odzyskać cały przeciwobraz dla każdego osiągalnego <i>Q</i>.</p>
+<p>Dlatego dowód silnej jednokierunkowości VMPC1 istotnie pociągałby za sobą P ≠ NP. Wystarczyłoby nawet udowodnić superwielomianową dolną granicę średniego kosztu <em>każdego</em> algorytmu znajdującego przeciwobraz na wszystkich osiągalnych wynikach. Oszacowanie kosztu konkretnej metody pozostawia możliwość istnienia szybszej. Clay Mathematics Institute nadal klasyfikuje P kontra NP jako problem otwarty.</p>
+<p class="source-links"><a href="https://www.claymath.org/millennium/p-vs-np/">Status problemu w Clay Mathematics Institute</a></p>
+<p class="note"><strong>Wniosek z audytu.</strong> Kontrprzykłady obalają wnioskowanie z samej średniej i warunek „każdy czynnik mniejszy od 1”. Publiczne materiały nie ustanawiają dowodu P ≠ NP. Osobny argument z Φ będzie można ocenić po udostępnieniu jego definicji i lematu łączącego to zdarzenie z sukcesem odwracania. Jednokierunkowość samej VMPC1 pozostaje otwarta. Do jej bezpośredniego obalenia wystarczyłby jeden algorytm wielomianowy osiągający sukces co najmniej 1/<i>n</i><sup><i>k</i></sup> dla pewnej stałej <i>k</i> i nieskończenie wielu rozmiarów.</p>
+</section>
+</article></div></div></main>
+<footer class="sitefoot"><div class="wrap foot-inner"><a class="brand" href="index.html"><img src="assets/znak.png" width="24" height="24" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><p>Niezależna analiza matematyczna · 27 listopada 2026 r.</p><a class="totop" href="#tresc">Do góry ↑</a></div></footer></body></html>

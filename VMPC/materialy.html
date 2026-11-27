@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5"><title>Źródła i materiały do weryfikacji · VMPC / Raport</title>
+<meta name="description" content="Źródła pierwotne, formalizacje w Lean i wyniki obliczeń do samodzielnej weryfikacji."><link rel="icon" type="image/png" href="assets/znak.png"><link rel="stylesheet" href="assets/raport.css"></head>
+<body><a class="skip" href="#tresc">Przejdź do treści</a><header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="VMPC. Strona główna"><img src="assets/znak.png" width="32" height="32" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><nav aria-label="Nawigacja główna"><a href="index.html">Przegląd</a><a href="analiza.html">Analiza twierdzeń</a><a href="wyniki.html">Wyniki badań</a><a href="materialy.html" aria-current="page">Materiały</a></nav></div></header>
+<main id="tresc" tabindex="-1"><div class="wrap article-wrap"><header class="article-intro">
+<p class="kicker">Dokumentacja badań</p>
+<h1>Źródła i materiały</h1>
+<p>Tu można porównać wnioski z wypowiedziami Bartosza Żółtaka, przeczytać wyprowadzenia i samodzielnie sprawdzić rachunki. Do dwóch głównych kontrprzykładów wystarcza kartka papieru. Dołączamy też ich formalizacje w Lean. Opracowanie i kod powstały przy udziale asystentów AI. Przy każdym wyniku wskazujemy, co uzasadnia podany wniosek.</p>
+<p><a class="cta" download="" href="materialy/vmpc-materialy.zip">Pobierz materiały badawcze (ZIP)</a></p>
+</header><div class="article-grid"><aside class="toc"><nav aria-label="Spis treści podstrony"><p class="kicker">Na tej stronie</p><a href="#zrodla">Co i kiedy ogłosił autor?</a><a href="#odtworzenie">Jak sprawdzić dwa kontrprzykłady?</a><a href="#katalog">Pliki do poszczególnych wyników</a></nav></aside><article class="article-body">
+<section class="prose" id="zrodla">
+<h2>Co i kiedy ogłosił autor?</h2>
+<ul>
+<li><strong>Luty 2004.</strong> Artykuł z konferencji FSE wprowadza VMPC. Autor szacuje średni koszt metody odwracania, którą znał w chwili pisania. Pytanie o dolne ograniczenie kosztu pozostawia otwarte. <a href="https://www.vmpcfunction.com/vmpc.pdf">Artykuł z FSE, s. 1 (PDF po angielsku)</a>.</li>
+<li><strong>23 grudnia 2021.</strong> Autor informuje o pierwszym szkicu wniosku końcowego i o dalszej pracy nad dowodem. <a href="https://pieknafunkcja.pl/postepy/#231221">Wpis z grudnia 2021 r.</a></li>
+<li><strong>2 lutego 2026.</strong> Autor ogłasza, że doszedł do merytorycznego końca pracy. W tym wpisie podaje ograniczenie każdego czynnika przez ½ i dodaje słabszy warunek, który sprawdzamy w analizie. <a href="https://pieknafunkcja.pl/postepy/#020226">Wpis o iloczynie prawdopodobieństw</a>.</li>
+<li><strong>8 kwietnia 2026.</strong> Autor przedstawia swoją pracę jako rozwiązanie problemu P kontra NP i opisuje związek szybkiego odwracania z realizacją zdarzenia Φ. <a href="https://pieknafunkcja.pl/postepy/#080426">Wpis o zdarzeniu Φ</a>.</li>
+<li><strong>5 sierpnia i 10 listopada 2026.</strong> Autor opisuje zmiany w lematach i sposobie uzasadnienia ogólności wyniku. <a href="https://pieknafunkcja.pl/postepy/#050826">Wpis sierpniowy</a> i <a href="https://pieknafunkcja.pl/postepy/#101126">wpis listopadowy</a>.</li>
+</ul>
+<p>Wzór na średni koszt i przejście do wniosku o jednokierunkowości można przeczytać na osobnej stronie autora. <a href="https://pieknafunkcja.pl/definicja.php">Definicja i objaśnienia Żółtaka</a>.</p>
+<p>Clay Mathematics Institute klasyfikuje P kontra NP jako problem otwarty. W regulaminie nagrody wymienia trzy warunki rozpatrzenia rozwiązania: publikację w miejscu spełniającym kryteria CMI, upływ co najmniej dwóch lat oraz powszechną akceptację w międzynarodowej społeczności matematycznej. Te kryteria wyjaśniają procedurę nagrodową. Poprawność argumentu sprawdza się w samym dowodzie. <a href="https://www.claymath.org/millennium/p-vs-np/">Status problemu</a> i <a href="https://www.claymath.org/millennium-problems/rules/">regulamin CMI</a>.</p>
+</section>
+<section class="prose" id="odtworzenie">
+<h2>Jak sprawdzić dwa kontrprzykłady?</h2>
+<p>Rozpakuj archiwum i otwórz terminal w katalogu zawierającym plik <code>CZYTAJ.txt</code>. Pierwsze polecenie wymaga tylko Pythona 3 i korzysta z dokładnych ułamków. Drugie sprawdza m.in. wszystkie 460 osiągalnych wyjść VMPC1 dla permutacji sześciu elementów.</p>
+<pre><code>python3 sprawdz_przyklady.py
+python3 check_phi_audit.py</code></pre>
+<p>Dla rozmiaru 256 pierwszy program wypisze ułamek <strong>255/256</strong> przy budżecie n² oraz iloczyn <strong>1/256</strong> dla 255 etapów. Pierwszy wynik dotyczy skonstruowanego rozkładu kosztów, drugi eksperymentu z usuwaniem kolejnych etykiet.</p>
+<p>Formalizacje zweryfikowaliśmy w Lean 4.36.0 z włączonym traktowaniem ostrzeżeń jako błędów. Wszystkie 19 plików przeszło sprawdzenie z biblioteką standardową. Dwa pliki dotyczące głównych kontrprzykładów możesz sprawdzić osobno.</p>
+<pre><code>lean -DwarningAsError=true VMPCMeanCost.lean
+lean -DwarningAsError=true VMPCStageProduct.lean</code></pre>
+<p>Lean sprawdza sumy, liczebności zdarzeń oraz tożsamości arytmetyczne. Znaczenie tych twierdzeń dla publicznego argumentu przedstawiamy w <a href="analiza.html">analizie</a>. Polecenia dla całego zestawu znajdziesz w <a href="materialy/CZYTAJ.txt">polskiej instrukcji</a>.</p>
+</section>
+<section class="prose" id="katalog">
+<h2>Pliki do poszczególnych wyników</h2>
+<p>Wybierz temat, aby otworzyć jego dokumentację. Polską syntezę rezultatów zawiera strona <a href="wyniki.html">Wyniki badań</a>. Angielskie notatki w paczce zachowują szczegóły rachunków i przyjętą w nich notację.</p>
+<details open=""><summary>Dwa kontrprzykłady i znaczenie Φ</summary>
+<ul>
+<li><a href="materialy/VMPC-public-claim-audit.txt">Audyt argumentu o średniej i kalendarium (ang.)</a></li>
+<li><a href="materialy/VMPC-phi-audit.txt">Warunki iloczynu i interpretacja ujawniania wpisów (ang.)</a></li>
+<li><a href="materialy/VMPCMeanCost.lean">Średnia i liczba przypadków w budżecie (Lean)</a></li>
+<li><a href="materialy/VMPCStageProduct.lean">Iloczyn teleskopowy (Lean)</a> i <a href="materialy/VMPCFiberReveal.lean">zmniejszanie zbioru dopuszczalnych wejść (Lean)</a></li>
+<li><a href="materialy/sprawdz_przyklady.py">Sprawdzenie liczb (Python, po polsku)</a> i <a href="materialy/check_phi_audit.py">test na małych permutacjach (Python)</a></li>
+</ul></details>
+<details><summary>Liczba przeciwobrazów i reguła łańcuchowa</summary>
+<ul>
+<li><a href="materialy/VMPC-average-preimages.txt">Dowód ograniczenia średniej liczby przeciwobrazów (ang.)</a> i <a href="materialy/VMPCClassCount.lean">formalizacja zliczania klas sprzężoności (Lean)</a></li>
+<li><a href="materialy/check_multiplicity_classes.py">Test zliczania według klas (Python)</a> i <a href="materialy/count_vmpc_fibers.py">bezpośrednie zliczanie przeciwobrazów (Python)</a></li>
+<li><a href="materialy/VMPC-expansion.txt">Ograniczenie dla zbiorów początkowych (ang.)</a>, <a href="materialy/VMPCExpansion.lean">kroki kombinatoryczne (Lean)</a> i <a href="materialy/VMPCExpansionTransfer.lean">zmiana etykiet i przesunięcia (Lean)</a></li>
+<li><a href="materialy/check_expansion_margin.py">Kontrola stałych (Python)</a> i <a href="materialy/check_expansion_model.py">weryfikacja modelu dla małych rozmiarów (Python)</a></li>
+</ul></details>
+<details><summary>Cykle, cechy lokalne i funkcja porównawcza</summary>
+<ul>
+<li><a href="materialy/VMPC-cycle-order.txt">Porządek elementów jednego cyklu (ang.)</a> i <a href="materialy/VMPC-single-cycle-filter.txt">częstość obrazów jednocyklowych (ang.)</a></li>
+<li><a href="materialy/VMPC-frequency.txt">Częstości szczególnych rodzin wejść (ang.)</a> i <a href="materialy/VMPC-hidden-successor.txt">ukryty następnik (ang.)</a></li>
+<li><a href="materialy/VMPC-shift-aware.txt">Cechy zależne od przesunięcia (ang.)</a> i <a href="materialy/VMPC-aggregation.txt">łączenie informacji lokalnych (ang.)</a></li>
+<li><a href="materialy/VMPC-shift-control.txt">Porównanie z łatwo odwracalną funkcją (ang.)</a> i <a href="materialy/local-feature-counts.txt">tabela liczebności</a></li>
+</ul></details>
+<details><summary>Dane z doświadczeń i komplet materiałów</summary>
+<ul>
+<li><a href="materialy/pomiary.txt">Opis prób i wybrane wyniki po polsku</a></li>
+<li><a href="materialy/determining-data.txt">Rozmiary zbiorów początkowych</a>, <a href="materialy/inversion-data.txt">koszty badanych procedur</a> oraz <a href="materialy/sat-data.txt">wyniki prób z solverem SAT</a></li>
+<li><a download="" href="materialy/vmpc-materialy.zip">Pełne archiwum badań udostępnionych na tej stronie</a> oraz <a href="materialy/SHA256SUMS">wykaz plików z sumami kontrolnymi SHA-256</a></li>
+</ul></details>
+</section>
+</article></div></div></main>
+<footer class="sitefoot"><div class="wrap foot-inner"><a class="brand" href="index.html"><img src="assets/znak.png" width="24" height="24" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><p>Niezależna analiza matematyczna · 27 listopada 2026 r.</p><a class="totop" href="#tresc">Do góry ↑</a></div></footer></body></html>

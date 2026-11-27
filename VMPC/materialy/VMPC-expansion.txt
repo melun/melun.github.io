@@ -1,0 +1,212 @@
+VMPC1 chain expansion for a fixed successor cycle
+24 November 2026
+
+Result
+
+Let P be uniform on the permutations of n labels. Fix the public cycle
+S(x) = x+1 modulo n and write F_S(P) = P S P², composing right to left.
+Publish Q = F_S(P). Except with probability exp(−Ω(n)), EVERY permutation
+R satisfying F_S(R) = Q requires more than 131n/1600 = 0.081875n seed
+entries to recover all its entries by the three-slot chain deductions.
+The probability is over generated outputs, including their multiplicities.
+The same conclusion holds for the originally sampled P. At the slightly
+smaller cutoff 0.08n the proof gives stronger probability estimates below.
+
+Here a seed is a correct entry supplied to the deduction procedure. This
+theorem bounds how many such entries it takes, even if an oracle picks the
+best positions. How much work it takes to find their values is open.
+
+1. The deterministic witness
+
+For an input P, chain x has the ordered slots (x, P(x), S(P²(x))).
+The label u stands for the entry (u,P(u)). A known vertex fills every
+slot carrying its label. Whenever two slots are known, add the vertex in
+the third slot. Slots in a chain can repeat. Distinct chains carry
+distinct labels x even if their supports agree. Let d_S(P) be the minimum
+number of seeds whose closure by this rule reaches all n vertices.
+
+Fix 1 ≤ k ≤ w ≤ n. Call a permutation dense at (w,k) if some set W of
+w vertices contains all slots of at least k distinct chains. Equivalently,
+there is a set X of k labels with
+
+    |X ∪ P(X) ∪ S(P²(X))| ≤ w.                                      (1)
+
+Suppose d_S(P) ≤ w−k. Start with a minimum seed set and run its closure,
+adding one fresh vertex per step. Stop when exactly w vertices are known.
+Each added vertex used a chain already contained in W by the end of that
+step. Once used, the chain has all slots known and cannot support a later
+addition. Thus W contains at least w−d_S(P) ≥ k distinct chains. This
+also applies to any successful run restricted to these deduction rules
+and guesses. Moving its correct guesses to the start preserves or
+enlarges the closure. It follows that absence of (1) implies d_S(P)>w−k.
+
+2. Removing the dependence between slots by conditioning
+
+Write G for the symmetric group on the n labels and N=n!. First sample
+P and R independently, each uniform in G. Give chain x the slots
+(x,P(x),R(x)). Define T=R P⁻². Conditional on any fixed P, right
+multiplication by P⁻² is a bijection, so T is uniform and independent
+of P. Exactly (n−1)! permutations are n-cycles. Conditional on T being
+an n-cycle (probability 1/n), P is uniform and R=T P².
+
+For each fixed n-cycle T, the probability over P of the existential
+event (1), with T in place of S, is the same. To see this, take a
+permutation L conjugating T to S. Replace P by L P L⁻¹ and both sets
+X,W by their images under L. This preserves each incidence, the sizes,
+and uniformity of P. Averaging T over all n-cycles thus gives the same
+probability as the particular fixed S. It follows that
+
+    Pr_fixed[dense] = Pr_independent[dense | T is an n-cycle]
+                    ≤ n Pr_independent[dense].                       (2)
+
+This use of relabeling requires the existential event. A prescribed W,X
+need not have the same probability for different shifts.
+
+In the independent experiment fix W of size w and X⊆W of size k.
+The sets P(X),R(X) are independent uniform k-subsets. The probability
+that both are in W is [C(w,k)/C(n,k)]², where C is the binomial
+coefficient. There are C(n,w)C(w,k) witness pairs. Expectation of their
+count and (2) give the finite bound
+
+    Pr_fixed[dense] ≤ A_n(w,k)
+      := min{1, n C(n,w) C(w,k)³ / C(n,k)²}.                       (3)
+
+In particular (3) bounds failure of the statement that EVERY set of k
+chains meets at least w+1 distinct vertices. No direct independence of
+P(X) and S(P²(X)) at the fixed shift is required.
+
+3. The entropy region and two certified seed fractions
+
+Put H(t)=−t log t−(1−t)log(1−t), with natural logarithms and H(0)=H(1)=0.
+For integers 0 ≤ j ≤ m,
+
+    exp(m H(j/m))/(m+1) ≤ C(m,j) ≤ exp(m H(j/m))       (m ≥ 1).
+
+For 0<j<m this follows by evaluating the binomial distribution with
+parameter j/m at its mode j, whose mass lies between 1/(m+1) and 1.
+The two endpoints hold by direct evaluation. Therefore (3), before
+clipping at 1, is bounded above by n(n+1)² exp(n f(w/n,k/n)), where
+
+    f(b,g) = H(b) + 3b H(g/b) − 2H(g).                              (4)
+
+For fixed 0<g<b<1, put w=ceil(bn) and k=floor(gn). Smoothness of f
+on the interior makes the change in n f from rounding O(1). Thus when
+f(b,g)<0 the failure probability is at most exp(n f(b,g)+O(log n)).
+Except on this event every set of k chains meets more than w vertices
+and d_S(P)>w−k≥(b−g)n. Formula (4) expands algebraically to the entropy
+expression previously proposed for the expansion bound. Its entire strict
+negative region now applies to VMPC1's fixed-shift chains. In particular,
+every constant strictly below the supremum of b−g over that region is a
+valid high-probability lower bound on the seed fraction.
+
+Take g=1−b, so k=n−w, and abbreviate F(b)=f(b,1−b). Expanding gives
+
+    F(b)=4b log b−2(1−b)log(1−b)−3(2b−1)log(2b−1).
+
+At b=27/50 an exact integer comparison gives
+
+    exp(50 F(27/50)) = 27^108 / (23^46 4^12 50^50) < 3/5.
+
+Since log(5/3)>2((5/3)−1)/((5/3)+1)=1/2, F(27/50)<−1/100.
+The log inequality follows by differentiating log x−2(x−1)/(x+1)
+for x>1. Hence Pr[d_S(P)≤0.08n] ≤ exp(−0.01n+O(log n)).
+For an explicit upper bound at every n≥3, multiply
+n(n+1)²(3/5)^(n/50) by (25/2)^6, or by 1 when 50 divides n.
+Indeed on [27/50,1), F'(b)=4 log b+2 log(1−b)−6 log(2b−1)
+is at most 6 log(25/2), and rounding increases b by less than 1/n.
+
+For a higher seed fraction choose b=1731/3200. Exact integers give
+
+    exp(3200 F(b))
+      = 1731^6924 / (1469^2938 262^786 3200^3200) < 99/100.
+
+This yields d_S(P)>(2b−1)n=(131/1600)n except with probability
+exp(−Ω(n)). The smaller exponential margin explains the use of 8%
+for finite examples. The 0.0819 quoted in older notes is a numerical
+estimate rounded to four decimals. This proof certifies 0.081875 and
+makes no claim of attaining the exact optimum.
+
+4. Transferring the statement to every preimage
+
+For a bad set B⊆G let m_y count the preimages of y under F_S. The number
+of inputs whose output admits a bad preimage is Σ_{y∈F_S(B)} m_y.
+Cauchy–Schwarz and |F_S(B)|≤|B| give
+
+    Pr_P[F_S(P)∈F_S(B)]² ≤ (|B|/N) (Σ_y m_y² / N).                (5)
+
+The second factor equals E_P[m_{F_S(P)}] ≤ n p(n), where p(n) is the
+number of integer partitions of n. For completeness, F_T(P)=F_T(R)
+is equivalent to T⁻¹(R⁻¹P)T=R²P⁻². At fixed P,R, if there is a
+solution T₀, all solutions in G are c T₀ for c in the centralizer
+of R⁻¹P. Among n-cycles there are therefore at most |C_G(R⁻¹P)|
+solutions. Sum over R at fixed P. Each conjugacy class contributes
+its size times its centralizer size, namely N, and cycle types index
+the p(n) classes. Dividing by (n−1)! bounds the mean number of colliding
+R for a uniform n-cycle T by n p(n). Average over P. Simultaneous
+conjugation makes this mean identical for all fixed n-cycles.
+
+For t>0 the logarithm of the partition generating product at exp(−t)
+is Σ_{j≥1} 1/[j(exp(tj)−1)] ≤ (1/t)Σ_{j≥1}j⁻² ≤ 2/t. Its n-th
+coefficient contributes p(n)exp(−tn), so t=1/√n gives p(n)≤exp(3√n).
+
+Apply (5) with B the set dense at (w,k). The probability that any
+preimage of the generated Q is dense is at most
+
+    min{1, sqrt(n p(n) A_n(w,k))}.                                  (6)
+
+For each fixed negative exponent in (4), (6) is exponentially small.
+At the 8% cutoff it is at most exp(−0.005n+O(√n+log n)). The
+deterministic implication in section 1 now holds for every preimage
+of a typical Q. This is stronger than a statement about the sampled
+P, because an inverter can return a different permutation with the
+same output.
+
+Finite examples. At n=256 use w=139 and k=139−floor(0.08×256)=119
+directly in (3). The probability that the sampled P has d_S(P)≤20 is
+at most 256 C(256,139) C(139,119)³ / C(256,119)² < 11/500. This
+97.8% success threshold concerns the sampled P. At n=160000, w=86400,
+k=73600, the bound in (3) is below 2^(−2393). Using p(n)<3^1200
+in (6), the probability of any preimage with at most 12800 seeds is
+below 2^(−237). Both finite examples are arithmetic bounds.
+
+5. Proof status and reproduction
+
+Written derivation: the finite probability law in (2), witness count (3),
+all of the entropy and rounding arguments, the symmetric group class sum,
+partition growth and normalization in (5)–(6). The end-to-end probability
+theorem is a written proof.
+
+Lean 4.36.0, standard library: VMPCExpansion.lean proves that the two
+changes between shift and third permutation are inverse, that the
+existential dense-set predicate is invariant under conjugation, and
+that a deduction trace reaching w vertices from at most w−k seeds
+forces a dense witness. VMPCExpansionTransfer.lean proves collision
+invariance under relabeling, an injection of shift solutions into a
+centralizer and the finite counting inequality underlying (5).
+VMPCFibers.lean contains the collision equation used in the class sum.
+
+Exact arithmetic: check_expansion_margin.py verifies both rational sign
+certificates and both finite examples by integer comparisons. A separate
+exhaustive check, check_expansion_model.py, compares full witness counts,
+conditioned and fixed-shift event counts, and the closure implication for
+n=2 through 5. These finite checks are independent checks of the formulas.
+
+From the workspace root run
+
+    lean -DwarningAsError=true VMPCExpansion.lean
+    lean -DwarningAsError=true VMPCExpansionTransfer.lean
+    python3 check_expansion_margin.py
+    python3 check_expansion_model.py
+
+6. What remains open
+
+A run using only guesses and these deductions must make linearly many
+correct guesses along any completed solution path on typical outputs.
+Even if every guess has many free candidate values, a branch ordering
+could select the correct value first. A time bound requires control of
+what the algorithm can learn from Q and how many incorrect choices it
+must explore before its first valid solution. Stronger deductions or
+other algorithms fall outside the seed model. The next research decision
+is whether a precise restriction on those choices both covers a procedure
+of interest and admits a provable bound. VMPC1 one-wayness and P versus NP
+remain open.

@@ -1,0 +1,100 @@
+How often do the two VMPC1 cases from Kulesza §3.1 apply?
+
+Model and result
+
+Choose P uniformly from all permutations of n points, and form D = F(P).
+Write S(x) = x+1 modulo n. Composition acts from right to left, so
+F(P) = P ∘ S ∘ P ∘ P. An output is covered if it has at least one
+preimage that is a rotation or an involution (a permutation squaring
+to the identity). The original P can be outside both families.
+
+For n ≥ 100 the probability of coverage is at most
+
+    min(1, (n+1) · 2^(−floor(n/100))).
+
+This loose bound is useful asymptotically. It implies that coverage
+eventually falls below every inverse polynomial in n. It only concerns
+these two families, for this fixed shift and this input distribution.
+
+Characterizing the event
+
+For a rotation R_a(x) = x+a, direct substitution gives
+F(R_a)(x) = x+3a+1. There are n/gcd(n,3) distinct outputs of this form.
+For an involution I, F(I) = I ∘ S. Thus an output D has an involution
+preimage precisely when H = D ∘ S⁻¹ satisfies H² = id. Indeed H is
+then itself an involution with F(H) = D. Both identities are verified
+in VMPC.lean. The following probability argument is a handwritten proof.
+
+Counting while exposing a uniform permutation
+
+Fix one target rotation R and consider the event D = R. A necessary test
+at x is D(x) = R(x). It reads P three times. For the involution event a
+necessary test at x is H(H(x)) = x. It reads P six times. In either test
+the target response is fixed before that test starts. Between successive
+reads, the next address is obtained from the last response by applying
+a known bijection (identity, S or S⁻¹).
+
+Run t = floor(n/100) tests for a given event. At the beginning of each
+test, choose x deterministically so its first query address is fresh.
+The first address is x for a rotation test and S⁻¹(x) for an involution
+test. Both choices are possible since fewer than n addresses have been
+read. Complete each test, recording all addressed inputs and outputs
+of P, including on paths where a previous address is read again.
+
+Condition on any exact transcript up to the start of a test. A uniform
+permutation conditioned on its revealed pairs is uniformly distributed
+over the completions. Until the first repeat, each fresh query therefore
+returns a uniform unused value. At most 6t domain addresses have ever
+been read, including the current one. Among the possible responses at
+most 6t would cause the next query to revisit one of those addresses,
+because the map from response to next address is a bijection. There are
+at least n−6t possible responses. By a union bound over the at most five
+transitions, the probability of a repeat is at most 5·6t/(n−6t).
+If the final query is fresh, it hits the prescribed target with
+conditional probability at most 1/(n−6t). This also bounds the chance
+of a pass with no repeat. Counting every repeat as a possible pass gives
+
+    Pr[test passes | earlier transcript] ≤ (30t+1)/(n−6t) ≤ 1/2.
+
+The last inequality follows from 66t+2 ≤ n for n ≥ 100. The bound is
+uniform in the earlier transcript. Success in completed tests is known
+from that transcript, so the probability all t tests pass is at most
+2^(−t). Independence between tests is unnecessary. Every covered
+output satisfies either one of at most n fixed-rotation identities or
+the single identity H² = id. The union bound proves the result above.
+
+Finite checks
+
+The counts below enumerate all input permutations with equal weight.
+The first column of counts is the size of the input families' union.
+The second includes every other input that shares one of their outputs.
+
+ n     in either family     with a covered output        all inputs
+ 2                    2                         2                 2
+ 3                    6                         6                 6
+ 4                   12                        16                24
+ 5                   30                        40               120
+ 6                   80                       144               720
+ 7                  238                       448             5,040
+ 8                  770                     1,490            40,320
+ 9                2,628                     5,490           362,880
+10                9,504                    18,904         3,628,800
+
+The script count_vmpc.py also compares two sets exactly at each size:
+the directly generated outputs of the input families and all outputs
+recognized by the two criteria. As a separate check of the input count,
+the number of involutions satisfies I(0)=I(1)=1 and
+I(n)=I(n−1)+(n−1)I(n−2): a specified point is fixed or is paired
+with one of the other n−1 points. There are n rotations, of which
+gcd(n,2) are involutions.
+
+Sources and scope
+
+Bartosz Żółtak, VMPC One-Way Function and Stream Cipher, FSE 2004.
+https://www.pieknafunkcja.pl/publi/VMPC_FSE_2004.pdf
+
+Kamil Kulesza, On inverting the VMPC one-way function, draft 5.2,
+§3.1 for both whole-permutation families and observation 4.2 for
+the possible increase in coverage from shared outputs. His separate
+discussion of partial blocks in §3.3.3 is outside this bound.
+https://citeseerx.ist.psu.edu/document?doi=095431ab2f1efcdd1ceb1c425c9f86f1f9bf3c5f&repid=rep1&type=pdf

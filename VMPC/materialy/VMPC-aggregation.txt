@@ -1,0 +1,233 @@
+VMPC1 aggregation: the shift-aware local signals do not add up
+24 November 2026
+
+RESULT IN BRIEF
+
+Using Q itself as the guess gives exactly two correct edges of the hidden
+cycle T per output in expectation, because E #fix(P³) = 2. The question was
+whether the local signals of VMPC-shift-aware.txt raise that count. They do
+not, under any rule that looks only at a bounded window of Q around the
+position it guesses.
+
+Theorem L (written proof, section 4.1). Fix a window radius r, a
+visibility R and an offset bound J. Consider any rule that guesses T(x)
+from the local view of Q at x using a label of the form x+j or Q(x+i)+j,
+with |i| ≤ r and |j| ≤ J. It gets at most 2 + C/n correct edges in
+expectation, where C depends only on r, R and J.
+
+Exact computation agrees. For r = 1, R = J = 2, the best possible rule of
+this kind gets
+    2.427, 2.329, 2.279, 2.244, 2.218, 2.196 correct edges
+at n = 8, ..., 13. The excess falls like 1/n: n·(excess) runs from 3.41
+down to 2.55. Almost all of the gain comes from rare views where Q's guess
+is known to be wrong, such as Q(x) = x.
+
+Fixed points of P cannot be recovered locally either. A local test either
+flags almost every label or catches only O(1/n) of P's fixed points in
+expectation (section 4.2). At r = 1 the best view raises the posterior that
+P fixes x to only about 4/n.
+
+The simplest global statistic decouples too. The number of fixed points of
+the shifted output H₀ = Q S⁻¹ has exact mean (n²−3n+4)/((n−1)(n−2)), which
+tends to 1. Its covariance with the number of fixed points of P is about
+1.3/n. For 8 ≤ n ≤ 13 the joint law lies within total variation 0.37/n of
+the product of its marginals. The limit appears to be two independent
+Poisson(1) variables; section 4.3 sketches why.
+
+The exact formulas of VMPC-shift-aware.txt now hold for every 8 ≤ n ≤ 40,
+by a partial enumeration that branches only on the values of P a feature
+queries. The formula for a run of length 3 together with the hit is new:
+    #(R_3 and H) = (n−7)! (5n³ − 89n² + 564n − 1316)   for 10 ≤ n ≤ 40.
+Its leading coefficient confirms the hit ratio 5/2 = (w+2)/2 for w = 3.
+
+The mechanism explains the negative answer. The local structures that make
+a signal visible at the same cost as chance are fixed points of P and
+3-cycles of P on nearby labels. In both, P³ fixes the labels involved.
+Lean checks that Q(y) is the right guess for T(x) exactly when P³(y) = x
+(guess_iff). So on those labels Q's guess is already right, and the signal
+only says where Q is more likely right; it never supplies a different
+correct edge. Beating two edges by a constant would need non-local
+computation, close to partial inversion. VMPC one-wayness remains open.
+
+1. QUESTION AND MODEL
+
+P is uniform on the n! permutations of 0..n−1,
+S(x) = x+1 mod n, composition is right to left, Q = P S P², T = P S P⁻¹ and
+Q = T P³. H₀ = Q S⁻¹. A guessing rule g assigns a label g(x) to each
+position x; its score is N(g) = #{x : g(x) = T(x)}. For g = Q,
+E N(g) = E #fix(P³) = 2 when n ≥ 3.
+
+The local view V_x of radius r and visibility R records, for |i| ≤ r, the
+offset Q(x+i) − x when it lies in [−R, R] and "far" otherwise. For two far
+values it also records their difference when that lies in [−R, R]. A local
+rule chooses g(x) from V_x as one describable label, x+j or Q(x+i)+j with
+|i| ≤ r and |j| ≤ J. By rotation, any rule can be taken to apply the same
+map at every x. The generic view V* has every value far and no recorded
+differences.
+
+2. RESULTS
+
+Theorem L. For fixed r, R and J there is C with E N(g) ≤ 2 + C/n for every
+local rule g, for all n.
+
+Corollary F (fixed points). Let a local test flag x when V_x lies in a
+set 𝒜 of views. Then E #{flagged fixed points of P} ≤ [V* ∈ 𝒜] + C/n. If
+V* ∈ 𝒜, the test flags about n labels in expectation. If not, it catches
+O(1/n) fixed points in expectation.
+
+Proposition G (global fixed points, sketch). As n → ∞, (#fix H₀, #fix P)
+converges in law to two independent Poisson(1) variables. The first moments
+are exact: E #fix H₀ = (n²−3n+4)/((n−1)(n−2)) and E #fix P = 1.
+
+Theorem E (exact local counts, finite range). For every feature listed in
+section 3, the count of inputs equals (n−k)! times the stated polynomial
+for every 8 ≤ n ≤ 40, or 10 ≤ n ≤ 40 for R_3 with H. Each formula is
+checked at 31 to 33 sizes.
+
+3. VALUES
+
+Best radius-1 local rule (R = J = 2), exhaustive:
+      n    E_best    n(E_best − 2)   max n·Pr(A | view)   n·Cov(#fix H₀, #fix P)   n·TV
+      8    2.4268       3.414             3.900                1.524               0.462
+      9    2.3287       2.959             4.009                1.446               0.422
+     10    2.2789       2.789             4.038                1.389               0.411
+     11    2.2444       2.688             4.060                1.344               0.388
+     12    2.2177       2.612             4.078                1.309               0.376
+     13    2.1964       2.553             4.093                1.280               0.366
+Here A is "P fixes 0". The max column uses views of coverage at least
+1/(2n³). TV is the distance of the joint law of (#fix H₀, #fix P) from the
+product of its marginals. Q itself scores exactly 2.000 at every size.
+
+Exact counts, coefficients from low to high degree, count = (n−k)!·poly(n):
+    R_1          k=3  4, −3, 1           R_1 and A   k=2  2
+    R_1 and H    k=3  −7, 3
+    R_2          k=5  −47, 30, −9, 1     R_2 and A   k=4  −11, 3
+    R_2 and H    k=5  85, −35, 4
+    R_3          k=7  1064, −532, 132, −18, 1
+    R_3 and A    k=6  121, −43, 4        R_3 and H   k=7  −1316, 564, −89, 5
+    F_1, F_2     k=5  −46, 31, −9, 1     F_1, F_2 and A   k=4  −7, 2
+    F_1 and H    k=5  72, −33, 4         F_2 and H   k=5  71, −33, 4
+The leading coefficients give the hit-ratio limits: 3/2 for R_1, 2 for R_2,
+5/2 for R_3, and 2 for F_1 and F_2. They also give the posterior that P
+fixes 0: about 2/n for R_1, F_1 and F_2, 3/n for R_2, and 4/n for R_3.
+
+4. DERIVATIONS
+
+4.1 Theorem L. By rotation, E N(g) = n·Pr(g(0) = T(0)). Split on whether
+the view at 0 is generic.
+  - On V*, g(0) is one fixed description d. Then
+    n·Pr(V* and d correct) ≤ n·Pr(d correct).
+      - For d = Q(0) this is n·Pr(H) = 2.
+      - For d = Q(i) with i ≠ 0, the guess is right exactly when P³(i) = 0
+        (Lean: guess_iff). That has probability (n−2)/(n(n−1)) < 1/n.
+      - For d = j with j ≠ 0, Pr(T(0) = j) = 1/(n−1).
+      - For d = Q(i) + j with j ≠ 0, the event is a single coincidence,
+        with probability (1 + O(1/n))/n.
+    So the generic view contributes at most 2 once n is moderately large.
+  - Off V*, n·Σ_{v ≠ V*} Pr(v and g(v) correct) ≤ n·Σ_d Pr(V ≠ V* and d
+    correct). The sum runs over the finitely many descriptions. A
+    non-generic view needs one local coincidence, such as Q(i) = j or
+    Q(i) − Q(i') = j. A correct guess needs another. The joint event
+    therefore has probability O(1/n²), and this part contributes O(1/n).
+The two coincidence estimates are standard exploration bounds. They are
+stated here, not written out with explicit constants. For example, when
+P fixes 0, the event Q(−1) = 0 still costs 2/(n−1), and Q(0) = P(1) is
+generic. So Pr(H and Q(−1) = 0) is about 3/n², not of order 1/n. At the
+sizes computed, the generic view with R = 2 is itself rare, because every
+value and difference must be far. It does not occur for n ≤ 11, and its
+probability is about 0.005 at n = 12 and 0.015 at n = 13. So the census
+tests the conclusion of Theorem L, through E_best, rather than its
+decomposition.
+
+4.2 Corollary F. E #{flagged fixed points} = n·Pr(A and V_0 ∈ 𝒜). This is at
+most n·Pr(A)·[V* ∈ 𝒜] + n·Pr(A and V_0 ≠ V*) = [V* ∈ 𝒜] + O(1/n), by the
+same two-coincidence bound. If V* ∈ 𝒜, the expected number flagged is at
+least n·Pr(V*), which is n − O(1).
+
+4.3 Proposition G. The factorial moment E[(#fix H₀)_a (#fix P)_b] sums,
+over a distinct labels x_i and b distinct labels y_j, the probability that
+H₀ fixes every x_i and P fixes every y_j.
+  - For generic tuples each condition is one coincidence, giving
+    n^−(a+b)(1 + O(1/n)). The generic tuples contribute 1 + o(1).
+  - Coincident tuples can save coincidences, but each saving costs at
+    least one more constraint on the tuple. For example, P fixing y and
+    y+1 forces H₀ to fix y+1 (VMPCShiftAware.lean, fixed_pair). Such
+    families contribute O(1/n).
+So all factorial moments tend to 1, which characterises independent
+Poisson(1) limits. The constraint-counting step is a sketch.
+
+4.4 Exact counts. count_local_features.c follows the conditions of a
+feature and branches only on the values of P they query. A leaf that fixes
+P at m labels stands for (n−m)! permutations. The counts agree with the
+exhaustive censuses at every 8 ≤ n ≤ 14 for all 13 combinations recorded
+there, and extend to n = 40. A proof of each formula for all n would
+follow from a polynomiality lemma. The lemma says that above a threshold
+depending only on the feature, count(n)/(n−M)! is a polynomial of degree at
+most M, where M is the number of values the feature can query. Its
+threshold has not been made explicit, so the formulas are established only
+for the sizes checked.
+
+5. STATUS: WHAT IS CHECKED HOW
+
+Lean:
+  - VMPCAggregation.lean: guess_iff (Q(y) = T(x) ⟺ P³(y) = x) and
+    hidden_injective. These are function-level statements with no
+    probability.
+  - The structural lemmas of VMPCShiftAware.lean and VMPCSuccessor.lean
+    are used as before.
+
+Written derivations, not formalized:
+  - Theorem L and Corollary F, with the single- and two-coincidence
+    estimates stated but not written out;
+  - the sketch of Proposition G;
+  - the polynomiality remark.
+
+Finite computation, supporting only:
+  - exhaustive census_aggregation.c runs for 8 ≤ n ≤ 13, checked against
+    Python for n = 8 and 9, giving the best local rule, fixed-point
+    posteriors and the joint fixed-point law;
+  - count_local_features.c counts for 8 ≤ n ≤ 40, matching every exact
+    formula and the exhaustive censuses for n ≤ 14.
+
+6. INTERPRETATION AND NEXT QUESTION
+
+The edge-prediction diagnostics now have a consistent answer. Q reveals
+two hidden edges per output in expectation:
+  - Shift-blind features cannot improve the hit rate on any large set of
+    outputs.
+  - Shift-aware features raise it by constant factors on small sets, but
+    only where Q is already right.
+  - No local rule turns this into more correct edges, and neither do the
+    global fixed points of H₀.
+The open part is non-local computation, and that is close to partial
+inversion. A natural next step returns to inversion itself. Measure
+exactly, for small n, the cost of the FSE 2004 deduction procedure: its
+selecting, guessing and backtracking rules, as audited in
+VMPC-search-audit.txt. Also measure simple constraint-propagation
+inverters. Estimate their growth rates by sampling up to n near 30, and
+compare with the paper's estimate of about 2^260 calls at n = 256. A
+growth rate clearly below the paper's would be evidence against its
+estimate. A rate consistent with it would support the estimate, though it
+would not prove one-wayness.
+
+7. REPRODUCTION
+
+From the directory containing these files:
+
+    lean -DwarningAsError=true VMPCAggregation.lean
+    python3 check_aggregation.py      # about 2 s
+
+check_aggregation.py reads local-feature-counts.txt from its own folder and
+embeds the census_aggregation.c rows for 8 ≤ n ≤ 13. To regenerate the data,
+run these in the directory containing these files; all three programs build with cc -O2 and
+-lpthread where they use threads:
+
+    cc -O2 -o count_local_features count_local_features.c
+    for f in R1 R2 R3 F1 F2; do for k in all A H; do
+        for n in $(seq 8 40); do ./count_local_features $f $k $n; done
+    done; done > local-feature-counts.txt
+    cc -O2 -o census_aggregation census_aggregation.c -lpthread
+    ./census_aggregation 13 > aggregation-n13.log     # about 30 s
+
+The R_3 rows with the hit dominate the first loop, which took about 19
+minutes on one core; the rest takes seconds.

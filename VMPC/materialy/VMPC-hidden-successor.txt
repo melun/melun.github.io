@@ -1,0 +1,91 @@
+Predicting a successor in the hidden VMPC1 cycle
+
+Setup and prediction
+
+Let S be the public cyclic shift on n labels, P a uniform permutation,
+Q = P S P² its public output, and T = P S P⁻¹ the hidden n-cycle.
+Composition acts from right to left. Predict T(x) by Q(x). If Q(x)=x,
+one may abstain since an n-cycle has no fixed point for n>1. The
+probability statements count an abstention as a failure. They concern
+the T belonging to the uniform original P; one output may have several
+preimages and thus several possible hidden cycles.
+
+One edge
+
+Q = T P³. Injectivity of T gives Q(x)=T(x) exactly when P³(x)=x.
+For each fixed x, each cycle length from 1 to n occurs in exactly
+(n−1)! permutations: choose its other cycle members, order them after
+x, and permute the remaining labels. Lengths 1 and 3 are the successes.
+For n≥3, the hit probability is 2/n. Without Q, every label other than x
+is equally likely as its successor, so the best uninformed rate is
+1/(n−1). There are exactly two correct predictions in expectation.
+The calculation is about the chance of guessing an edge correctly;
+the relation P³(x)=x itself uses hidden information.
+
+Two consecutive edges
+
+For x=P(z), the hidden path starts P(z), P(Sz), P(S²z). Its first
+two edges both agree with Q exactly when z and Sz both lie in cycles
+of P of length 1 or 3. This follows because P commutes with P³.
+VMPCSuccessor.lean verifies the factorization and both edge criteria.
+
+Choose a uniformly random starting x independently of P. Conditional on
+P, z=P⁻¹(x) is uniform, hence independent of P. By relabeling with
+powers of S the joint hit probability for fixed starting x is the same
+as for uniform x. For two distinct specified labels z,Sz and n≥6, the
+following disjoint cases give the joint probability. The units shown
+in parentheses are multiples of 1/[n(n−1)].
+
+  Both are fixed points (1).
+  The first is fixed and the second belongs to a 3-cycle (1).
+  The second is fixed and the first belongs to a 3-cycle (1).
+  Both belong to the same 3-cycle (2).
+  Each belongs to a different 3-cycle (1).
+
+For example, there are 2(n−2)(n−3)! choices in the same-3-cycle case.
+For different 3-cycles, choose and order the other two labels in each
+cycle, then permute the rest, giving (n−2)! choices. The two mixed
+cases have (n−2)! choices each as does the two-fixed case. Dividing by
+n! gives 6/[n(n−1)] in total. Both ordered edges must match; merely
+reaching the same endpoint would be a different event.
+
+Summing over starting positions yields 6/(n−1) expected matching
+two-edge paths, and thus an upper bound min(1, 6/(n−1)) on the
+probability of even one such path anywhere. This tends to zero, though
+an inverse-linear bound by itself is not negligible in the cryptographic
+sense. It limits what can be gained by chaining consecutive Q edges.
+
+Observable condition
+
+The cycle length of x in Q can be read from Q alone. At x=0 the exact
+conditional counts for the event that Q is itself an n-cycle include
+
+  n   inputs with one-cycle Q     one-edge hits     conditional hit rate
+  6                   168                  94          47/84
+  7                   972                 468          13/27
+  8                 6,288               2,400          50/131
+  9                48,816              15,696         109/339
+ 10               427,680             118,800           5/18
+
+check_hidden_successor.py exhausts n=3 through 10, computes T's next
+two values from P's table, and checks the predicted unconditional counts.
+These are input-weighted counts. Restricting to one-cycle outputs raises
+conditional accuracy at these sizes, while abstaining on other outputs
+reduces overall coverage. No large-n improvement from this filter has
+been established.
+
+A way to study the filter analytically
+
+For the probability with uniform x, joint relabeling of P,S,x leaves
+both the edge-hit and one-cycle events invariant. We can therefore
+average S over the conjugacy class of n-cycles without changing the
+answer: choose an independent uniform n-cycle U in place of S. Given
+P, the permutation T=P U P⁻¹ is then a uniform n-cycle, independent
+of P. The open conditional-rate calculation reduces to counting when
+T P³ is a single cycle, with and without the extra condition P³(x)=x.
+This simplification applies to relabeling-invariant statistics; it
+does not replace the fixed public shift in the original inversion task.
+
+For context, Kulesza's draft §3.3.2 rewrites VMPC using a conjugate
+cycle and a cube, with a different composition convention.
+https://citeseerx.ist.psu.edu/document?doi=095431ab2f1efcdd1ceb1c425c9f86f1f9bf3c5f&repid=rep1&type=pdf

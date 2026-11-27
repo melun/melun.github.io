@@ -1,0 +1,46 @@
+Pomiary na skończonych zbiorach permutacji VMPC1
+
+W doświadczeniach losowano jednostajnie permutację P i obliczano jej
+obraz Q. Sukces oznaczał znalezienie dowolnego R o tym samym obrazie.
+Częstości w próbach dotyczą tego sposobu losowania. Jeśli kilka permutacji
+daje to samo Q, trafia ono do próby odpowiednio częściej.
+
+1. Rozmiar zbioru początkowego
+
+Załóżmy, że znamy poprawne wpisy w kilku miejscach P. Reguła łańcuchowa
+uzupełnia trzeci wpis, gdy znamy już dwa pozostałe wpisy danego łańcucha.
+Oznaczmy przez d(P) minimalną liczbę wpisów, od których kolejne zastosowania
+tej reguły pozwalają uzupełnić całą permutację P. Wartość d(P) mierzy
+liczbę początkowych informacji. Koszt odgadnięcia ich wartości to inne pytanie.
+
+Dla n=10 pełny przegląd 3 628 800 permutacji dał następujące liczby wejść:
+
+d(P)           1           2          3       4
+liczba    23 022   3 364 508    240 626     644
+
+Średnia wynosi około 2,0603. Dla n=64 policzono minimum dla próbki 56
+wejść. Wyniosło ono średnio 7,732, czyli około 0,121n. Dla n=256
+heurystyka znalazła w próbie 140 wejść zbiory początkowe liczące średnio
+27,471 wpisu. Ostatnia liczba opisuje znalezione zbiory. Rzeczywiste
+minimum w tej próbie może być mniejsze. Zapis poszczególnych prób znajduje
+się w determining-data.txt. Dalsze mierniki nakładu pracy badanych metod
+zawiera inversion-data.txt. Górne oszacowania uzyskane heurystycznie i
+przebiegi w poszczególnych rozmiarach nie wyznaczają granicy asymptotycznej.
+
+2. Rozwiązywanie instancji przy użyciu SAT
+
+Rozwiązywaliśmy publiczne równanie VMPC1 dla małych rozmiarów przy użyciu
+ogólnego solvera SAT kissat 4.0.4. Dla podstawowego kodowania i limitu
+600 sekund na wejście zapisaliśmy poniższe wyniki. Poprawność zwróconego
+rozwiązania sprawdzano przez ponowne obliczenie obrazu.
+
+n       liczba wejść      rozwiązane w limicie
+26           28                   28
+28           28                   12
+30           14                    3
+
+Plik sat-data.txt zawiera zapisy wszystkich prób, w tym status przerwania.
+Status U oznacza wyczerpanie limitu. Nie świadczy o braku rozwiązania.
+Do sprawdzenia powyższych trzech wierszy z zapisanych danych wystarcza
+polecenie „python3 sprawdz_przyklady.py”. Czas i liczba konfliktów dotyczą
+konkretnego kodowania, wersji programu i platformy pomiarowej.

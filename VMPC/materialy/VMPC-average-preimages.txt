@@ -1,0 +1,116 @@
+VMPC1 preimage counts and recovery of a uniform input
+
+Statement
+
+Fix n ≥ 1. Let G be the symmetric group on n points, N = n!, and S the
+rotation by one. With composition from right to left, F_S(P) = P S P².
+Choose P uniformly from G. For an output y write m_y for its number of
+preimages. Write p(n) for the number of integer partitions of n. Then
+
+    E_P[m_{F_S(P)}] ≤ n p(n) ≤ n exp(3 sqrt(n)).                  (1)
+
+This averages over inputs, giving an output of multiplicity m exactly
+m times the weight of a single input. The maximum multiplicity can
+grow exponentially even though this mean is subexponential.
+
+Proof of (1)
+
+1. Fix P,Q in G and temporarily allow the shift T to range over G.
+   Equality P T P² = Q T Q² implies (in fact is equivalent to)
+
+       T⁻¹ R T = Q² P⁻²,     R = Q⁻¹P.
+
+   For fixed right-hand side there are either zero solutions T or
+   |C(R)| solutions. Here C(R) is the set of permutations commuting
+   with R. If T₀ is a solution, the others are exactly cT₀ for c in
+   C(R). The number of solutions among n-cycles is at most |C(R)|.
+
+2. For fixed P, sum this upper bound over Q. The map Q ↦ Q⁻¹P runs
+   once over G. Each conjugacy class contributes exactly N to
+   the sum of centralizer sizes, since its size is N/|C(R)|. Cycle
+   lengths classify conjugacy classes and correspond to partitions of
+   n. Thus the total is N p(n). There are (n−1)! possible n-cycles.
+   Averaging over a uniform n-cycle T gives, for this fixed P,
+
+       E_T[ number of Q with F_T(Q) = F_T(P) ] ≤ n p(n).
+
+3. Now average over uniform P. Every n-cycle gives the same mean over
+   P. Indeed changing T to U T U⁻¹ relabels all the input and output
+   permutations by conjugation with U. Thus the mean just bounded is
+   the mean for the particular public shift S. This step is why no
+   randomness assumption on the actual shift is needed.
+
+4. For t > 0 use the partition generating product at z = exp(−t).
+   Its logarithm is sum over j ≥ 1 of 1/[j(exp(tj)−1)], at most
+   (1/t) sum 1/j² ≤ 2/t. (The sum bound follows by comparison with
+   the integral of 1/x² from 1 to infinity.) Its n-th term is
+   p(n) exp(−tn). Therefore p(n) ≤ exp(tn+2/t). Set t = 1/sqrt(n).
+
+Consequence for inversion
+
+Let A be any algorithm given y = F_S(P), with coins independent of P.
+Let a_y be its probability of returning any valid preimage at y.
+Let V be its overall valid-preimage success and E its overall success
+at returning exactly P. For each reachable output, every one of its
+m_y preimages is equally likely conditional on seeing that output.
+Hence
+
+    V = (sum_y m_y a_y)/N,     E = (sum_y a_y)/N.
+
+Cauchy–Schwarz applied to sqrt(a_y) and m_y sqrt(a_y) gives
+
+    V² ≤ E · (sum_y m_y² a_y)/N ≤ E · E_P[m_{F_S(P)}]
+       ≤ E · n p(n).                                               (2)
+
+Equivalently, any algorithm that always returns a valid preimage has
+original-input success at least 1/[n p(n)]. Exhaustive search gives
+such an algorithm, with no polynomial running-time guarantee. An
+information-only argument bounding exact recovery by exp(−c n),
+even for unlimited algorithms, would conflict with (2) for large n.
+
+In the other direction, if every polynomial-time algorithm had
+original-input success ≤ exp(−c n) for some c > 0 (for all sufficiently
+large n, with c allowed to depend on the algorithm), (1) and (2) would
+force exponentially small valid-preimage success for each of them.
+An arbitrary negligible exact-success bound alone need not overwhelm
+the subexponential factor in this argument.
+
+For any integer cutoff L one also has V ≤ L E + Pr[m_{F_S(P)} > L].
+To see this, split the output sum for V into the two size ranges, use
+m_y ≤ L on the first and a_y ≤ 1 on the second. The Lean file
+VMPCFibers.lean checks the underlying finite count inequality for each
+fixed choice of coins and its sum over output groups. Taking an average
+over independently chosen coins gives the probability form.
+
+Numerical check
+
+count_vmpc_fibers.py exhaustively enumerates the actual fixed shift on
+all permutations at sizes 2 through 10. At n=10 there are 2,190,520
+reachable outputs from 3,628,800 inputs. The input-weighted mean is
+24,677/11,340, the maximum is 13, and 764 inputs have an output of
+multiplicity greater than 10. A decoder with unlimited time has optimal
+original-input success 2,190,520/3,628,800: a decoder can select one
+representative per reachable output, and at most one original per
+output is then correct. These finite data establish no running-time
+bound. Kulesza's draft §4 also reports multiplicity counts, including
+n=12 in table 4.3.
+
+Verification scope
+
+The counting argument in (1), Cauchy–Schwarz application in (2), and
+the asymptotic consequences above are written mathematical derivations.
+The Lean kernel checked the collision identity in step 1 and the finite
+cutoff inequality. The Python enumeration checks finite data separately.
+The lower bound on the work of every polynomial-time algorithm remains
+to be established.
+
+Public sources
+
+Bartosz Żółtak, VMPC definition
+https://www.pieknafunkcja.pl/definicja.php
+
+Kamil Kulesza, On inverting the VMPC one-way function, §4
+https://citeseerx.ist.psu.edu/document?doi=095431ab2f1efcdd1ceb1c425c9f86f1f9bf3c5f&repid=rep1&type=pdf
+
+Żółtak's discussion of the event Φ and the reported rate
+https://pieknafunkcja.pl/postepy/#080426

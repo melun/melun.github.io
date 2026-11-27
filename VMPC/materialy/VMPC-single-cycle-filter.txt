@@ -1,0 +1,360 @@
+VMPC1 single-cycle filter: coverage and conditional edge accuracy
+23 November 2026
+
+RESULT IN BRIEF
+
+The advantage of the single-cycle filter does not persist as n grows.
+Exactly, for n ≥ 3, with C(·,·) a binomial coefficient and a_0 = 1,
+
+    Pr(C)       = a_n = (1/n) Σ_{0 ≤ k ≤ 2(n−1)/3} 1/C(n−1, k)
+    Pr(H and C) = (a_{n−1} + a_{n−3}) / n.
+
+Hence Pr(C) = 1/n + 1/n² + O(n⁻³), Pr(H and C) = 2/n² + 6/n³ + O(n⁻⁴)
+and Pr(H|C) = 2/n + 4/n² + O(n⁻³). For every n ≥ 6,
+
+    1 + 2/n  ≤  Pr(H|C) / Pr(H)  ≤  1 + 2/n + 20/n²,      Pr(H) = 2/n.
+
+The filter accepts about one input in n. On accepted outputs the hit rate
+exceeds the unconditional 2/n by a factor tending to 1. The 39% relative
+gain at n=10 (5/18 versus 1/5) falls to 12% at n=20, 4.3% at n=50 and
+2.1% at n=100.
+
+Two extensions point the same way. Let L be the length of the Q-cycle
+through x. For n ≥ 5, every value 2 ≤ j ≤ n−1 satisfies
+n(2n−9)/(2(n−1)(n−2)) ≤ Pr(H|L=j)/Pr(H) ≤ n/(n−2), and L=1 forces a miss.
+For the complete shift-blind invariant feature F = (cycle type of Q, L),
+the total-variation distance between the law of F given H and its
+unconditional law is O(1/n). Exact values are about 1.2/n for
+10 ≤ n ≤ 22.
+Rare values of F keep constant likelihood ratios, so this coverage-weighted
+statement cannot be strengthened to every value; see section 6.
+
+The formulas match exhaustive enumeration for every n from 3 to 14 and
+every cycle length L. The main input is a classical character formula for
+products with a uniform n-cycle (Boccara 1980, quoted by Stanley 2011). It
+is re-derived here and checked exhaustively for every cycle type through
+n=10. Lean checks the relabeling and splicing lemmas the derivation uses.
+The probability steps are written derivations, with one exact
+computer-assisted inequality check. These results concern predicting an
+edge of the planted T. Inversion succeeds with any valid preimage, and
+VMPC one-wayness remains open.
+
+1. MODEL AND EVENTS
+
+P is uniform on the n! permutations of 0..n−1,
+S(x) = x+1 mod n, composition is right to left, Q = P S P², T = P S P⁻¹,
+so Q = T P³. Fix the label x = 0. Each input P has equal weight.
+
+  H   Q(0) = T(0), equivalently P³(0) = 0 (VMPCSuccessor.lean, hit_iff)
+  C   Q is a single n-cycle
+  L   the length of the cycle of Q through 0; C is the event L = n
+  F   the pair (cycle type of Q, L)
+
+A function φ(Q, x) satisfying φ(σQσ⁻¹, σx) = φ(Q, x) for every bijection
+σ is a function of F. These are the features that cannot see the shift S.
+
+2. RESULTS
+
+Lemma M (hook characters of the cube). For m ≥ 1 and 0 ≤ k ≤ m−1, the
+average over P in S_m of the hook character χ^(m−k,1^k)(P³) is 1 when
+3k ≤ 2m−2 and 0 otherwise. These averages are the multiplicities of the
+hook characters in the cube-root counting function x ↦ #{P : P³ = x}.
+
+Theorem A (coverage). For n ≥ 1,
+    a_n = Pr(C) = (1/n) Σ_{0 ≤ k ≤ 2(n−1)/3} 1/C(n−1, k)
+        = 1/n + Σ_{1 ≤ j < n/3} 1/((n−1) C(n−2, 2j−1)) + [3|n]/(n C(n−1, n/3)).
+
+Theorem B (joint). For n ≥ 3, Pr(H and C) = (a_{n−1} + a_{n−3})/n.
+
+Corollary C (rates). For n ≥ 10, m(n) ≤ a_n ≤ m(n) + 4/((n−1)(n−2)(n−3)),
+where m(n) = 1/n + 1/((n−1)(n−2)). For n ≥ 6,
+1 + 2/n ≤ Pr(H|C)/Pr(H) ≤ 1 + 2/n + 20/n². The expansion is
+Pr(H|C)/Pr(H) = 1 + 2/n + 7/n² + O(n⁻³). Equivalently, the absolute gain
+Pr(H|C) − 2/n lies between 4/n² and 4/n² + 40/n³.
+
+Theorem D (cycle length through x). For n ≥ 2 and 1 ≤ j ≤ n−1,
+Pr(L=j) = (1/n)(1 − [3j ≤ 2n−2]/C(n−1, j)), and Pr(L=n) = a_n. For n ≥ 5
+and 2 ≤ j ≤ n−1,
+    n(2n−9)/(2(n−1)(n−2)) ≤ Pr(H|L=j)/Pr(H) ≤ n/(n−2).
+Also Pr(H|L=1) = 0, and L=n is Corollary C. So for n ≥ 6 and any set A of
+lengths with Pr(L in A) > 0, Pr(H | L in A) ≤ 2/n + 4/n² + 40/n³.
+
+Theorem E (shift-blind invariant features). With z_μ the centralizer size
+of cycle type μ and χ_k = χ^(n−k,1^k),
+    Pr(type Q = μ) = (1/z_μ) Σ_{0 ≤ k ≤ 2(n−1)/3} (−1)^k χ_k(μ)/C(n−1, k).
+For n ≥ 4, TV(law(F|H), law(F)) ≤ d_0 + d_1 + 1/n = (5/2)/n + O(n⁻²),
+with d_0 and d_1 given in section 6.
+
+3. VALUES
+
+Exhaustive enumeration agrees with Theorems A, B and D for every L
+(n ≤ 10 in Python, n = 11 to 14 in C):
+
+ n            inputs              C          H and C   Pr(H|C)
+ 3                 6              3                3   1
+ 4                24             10                9   9/10
+ 5               120             34               22   11/17
+ 6               720            168               94   47/84
+ 7             5,040            972              468   13/27
+ 8            40,320          6,288            2,400   50/131
+ 9           362,880         48,816           15,696   109/339
+10         3,628,800        427,680          118,800   5/18
+11        39,916,800      4,151,520          993,600   230/961
+12       479,001,600     44,928,000        9,521,280   551/2600
+13     6,227,020,800    532,016,640      101,381,760   5867/30788
+14    87,178,291,200  6,833,272,320    1,179,653,760   68267/395444
+
+From Theorems A and B in exact rational arithmetic, rounded:
+
+    n   n·Pr(C)   n²·Pr(H and C)   Pr(H|C)/Pr(H)   n²·(Pr(H|C) − 2/n)
+   10    1.1786       3.2738          1.3889             7.778
+   20    1.0600       2.3834          1.1243             4.971
+   50    1.0213       2.1307          1.0431             4.311
+  100    1.0103       2.0625          1.0207             4.147
+ 1000    1.0010       2.0060          1.0020             4.014
+ 3000    1.0003       2.0020          1.0007             4.005
+
+At n=100 the filter accepts 1.01% of inputs and hits on 2.04% of
+those, against 2% overall.
+
+4. DERIVATION OF THEOREMS A, B AND C
+
+4.1 Reduction to an independent uniform cycle. Relabel by a bijection σ:
+replace P, S, x by σPσ⁻¹, σSσ⁻¹, σx. This replaces Q, T by σQσ⁻¹, σTσ⁻¹.
+The hit event at x and every return time of x under Q are unchanged
+(Lean: hit_conj_iff, output_return_conj_iff). Thus each event
+"H and L = j" is invariant. For n-cycles S and U, pick τ with τSτ⁻¹ = U
+and k with U^k(τ0) = 0. Then σ = U^k τ satisfies σSσ⁻¹ = U and σ0 = 0.
+Because P ↦ σPσ⁻¹ is a bijection of S_n, #{P : H and L = j} is the same
+for every n-cycle in place of S. Average over the (n−1)! n-cycles U. The
+map (P, U) ↦ (P, T = P U P⁻¹) is a bijection of S_n × {n-cycles}, and
+Q = P U P² = T P³ (Lean: output_factor). So the probability equals the one
+for P uniform in S_n and T a uniform n-cycle, independent, with H meaning
+P³(0) = 0. Exhaustive check for n ≤ 7: identical (L, H) histograms for
+every n-cycle U and for the independent pair.
+
+4.2 Products with a uniform n-cycle. Let π have cycle lengths l_1..l_r,
+let T be a uniform n-cycle, and let χ_k be the character of the hook
+(n−k, 1^k). Then χ_k(1) = C(n−1, k) and χ_k(n-cycle) = (−1)^k. Every
+non-hook character vanishes on n-cycles (Murnaghan–Nakayama), and
+Σ_k χ_k(π) u^k = Π_i (1 − (−u)^{l_i}) / (1+u) = det(1+uπ)/(1+u).
+Averaging an irreducible character over a coset of a conjugacy class gives
+E[χ(Tπ)] = χ(n-cycle) χ(π)/χ(1). Expanding a class function f in
+characters,
+    E[f(Tπ)] = Σ_k ⟨f, χ_k⟩ (−1)^k χ_k(π)/C(n−1, k).
+For f the indicator of n-cycles, ⟨f, χ_k⟩ = (−1)^k/n, so
+    (K1)  Pr[Tπ is an n-cycle] = (1/n) Σ_{k=0}^{n−1} χ_k(π)/C(n−1, k)
+                              = ∫_0^1 Π_i ((1−t)^{l_i} − (−t)^{l_i}) dt,
+using 1/C(n−1, k) = n ∫_0^1 t^k (1−t)^{n−1−k} dt. For f = c_j, the number
+of j-cycles with 1 ≤ j < n, the Frobenius characteristic of c_j is
+p_j h_{n−j}/j. Murnaghan–Nakayama then gives
+⟨c_j, χ_k⟩ = (δ_{k,0} + (−1)^{j−1} δ_{k,j})/j, so
+    (K2)  E[c_j(Tπ)] = (1 − χ_j(π)/C(n−1, j))/j.
+(K1) is the formula of Boccara (1980) quoted in the proof of Theorem 2.1 of
+Stanley (2011). It says a permutation of type (l_i) is a product of two
+n-cycles in (n−1)! ∫_0^1 Π_i (x^{l_i} − (x−1)^{l_i}) dx ways; substitute
+x = 1−t. Exhaustive check of (K1) and (K2): every cycle type for n ≤ 10.
+
+4.3 Lemma M. A cycle of P of length l is one cycle of P³ when 3 does not
+divide l, and three cycles of length l/3 when it does. By the exponential
+formula,
+    Σ_m z^m E_{P in S_m} det(1 + uP³) = exp(Σ_l G_l(u) z^l / l)
+                                    = (1+uz)(1+uz³) / ((1−z)(1−u²z³)).
+Here G_l = 1 − (−u)^l when 3 does not divide l and (1 − (−u)^{l/3})³ when
+it does. The correction for 3 | l sums to log(1+uz³) − log(1−u²z³). The
+coefficient of z^m is
+    D_m(u) = Σ_{b ≤ m/3} u^{2b} + Σ_{b ≤ (m−1)/3} u^{2b+1}
+           + Σ_{b ≤ (m−3)/3} u^{2b+1} + Σ_{b ≤ (m−4)/3} u^{2b+2}.
+Let L_m = floor((2m+1)/3). Checking the three residues of m modulo 3, the
+first two sums cover every exponent 0..L_m once, and the last two cover
+every exponent 1..L_m−1 once. So D_m(u) = (1+u)(1 + u + ... + u^{L_m−1})
+for m ≥ 1. Dividing by 1+u gives Lemma M. Checked against direct sums
+over cycle types for m ≤ 18, and the coefficient identity for m ≤ 400.
+
+4.4 Theorem A. Apply (K1) to π = P³ and average over P:
+a_n = (1/n) Σ_k E[χ_k(P³)]/C(n−1, k). Lemma M keeps exactly the terms with
+3k ≤ 2n−2. The Beta form instead integrates the z^n coefficient of
+(1+tz)/(1−(1−t)z) · (1+t(1−t)²z³)/(1−t²(1−t)z³), the average over P of
+the integrand in (K1). The two forms agree exactly for n ≤ 200.
+
+4.5 Theorem B. Given H, the label 0 lies in a cycle of P of length 1 or 3.
+Each has probability 1/n, since the cycle through a fixed label has every
+length 1..n with probability 1/n. Delete 0 from T, so its predecessor u
+now maps to T(0). The shortened T' is a uniform (n−1)-cycle on the other
+labels, and u is uniform and independent of T' and P. Let π = P³, which
+fixes 0, and w = π⁻¹(u). Then the Q-cycle through 0 is the cycle of
+Q' = T'π' through w with 0 inserted after w (Lean: splice_orbit: the first
+return time of 0 is ℓ+1 when that of w is ℓ). So Q is an n-cycle exactly
+when Q' is an (n−1)-cycle. If P fixes 0, π' is the cube of a uniform
+permutation of n−1 labels, giving a_{n−1}. If 0 lies in a 3-cycle of P,
+its two partners are also fixed by π. Deleting all three leaves the cube
+of a uniform permutation of n−3 labels, giving a_{n−3}. The same result
+follows from (K1), since a fixed point contributes the factor
+(1−t) − (−t) = 1 to the integrand.
+
+4.6 Corollary C. In Theorem A the terms k = 0, 1, 2 sum to n·m(n). For
+n ≥ 10 every remaining k satisfies 3 ≤ k ≤ n−4, so C(n−1, k) ≥ C(n−1, 3).
+There are fewer than 2n/3 such terms, so
+0 ≤ a_n − m(n) ≤ 4/((n−1)(n−2)(n−3)). For n ≥ 13 these bounds bracket the
+ratio Pr(H|C)/Pr(H) = (a_{n−1} + a_{n−3})/(2a_n) between explicit rational
+functions of n. Clear denominators and substitute n = 40 + k. The
+resulting polynomials in k have nonnegative coefficients, which proves the
+stated bounds for n ≥ 40. Exact evaluation covers 6 ≤ n ≤ 39. This
+polynomial test is an exact computer-assisted step in Python, not a Lean
+proof. Expansions: a_n = 1/n + 1/n² + 3/n³ + O(n⁻⁴), and the ratio is
+1 + 2/n + 7/n² + O(n⁻³); at n=1000, n²(ratio − 1 − 2/n) = 7.03.
+
+5. THE CYCLE LENGTH THROUGH x
+
+Rotating by powers of S preserves the model, so Pr(L=j) = E[j·c_j(Q)]/n.
+Then (K2) and Lemma M give the formula of Theorem D. In particular
+Pr(L=j) = 1/n exactly when 3j > 2n−2 and j < n. For example, at n=14
+each of L = 9..13 occurs for exactly 13! inputs.
+
+Given H, section 4.5 gives L = 1 + L_w(Q') with w uniform. Hence
+    Pr(H and L=j) = (1/n)[Pr_{n−1}(L = j−1) + B_{n−1}(j−1)],
+where B_m(i) = (1/m)(1 − c_m(i)/C(m−1, i)) for 1 ≤ i ≤ m−1 and
+B_m(m) = a_{m−2}. Here c_m(i) is the average hook character of id_2 + P³,
+with P uniform on m−2 labels. It equals the coefficient of u^i in
+(1+u)D_{m−2}(u), lies between 0 and 4, and vanishes at i = m−1 for m ≥ 4.
+Write κ for an average hook character divided by its binomial; every κ is
+nonnegative. Then
+    Pr(H|L=j)/Pr(H) = (n/(n−1)) · (1 − (κ_{n−1}(j−1) + κ'_{n−1}(j−1))/2)
+                                / (1 − κ_n(j)).
+For 2 ≤ j ≤ n−1, κ_n(j) ≤ 1/(n−1) and κ + κ' ≤ 5/(n−2), which gives the
+bounds of Theorem D. The joint law matches the census for every L through
+n=14, and the bounds were checked exactly for 5 ≤ n ≤ 150.
+
+The observed shape is as follows. For 3 ≤ j ≤ n−1 the ratio is close to
+n/(n−1), which is just the effect of ruling out L = 1. The value j=2 gives
+about 1 − 1/n. The largest ratio comes from j=n, the single-cycle filter,
+at 1 + 2/n. For 6 ≤ n ≤ 150 and 2 ≤ j ≤ n−1 the ratio lies in
+[1 − 2/n, 1 + 1.2/n].
+
+6. EVERY SHIFT-BLIND INVARIANT FEATURE
+
+Apply 4.2 to the indicator of a cycle type μ, for which
+⟨1_μ, χ_k⟩ = χ_k(μ)/z_μ, and average using Lemma M. This gives Theorem E's
+type law; by rotation symmetry Pr(F = (μ, j)) = Pr(type Q = μ)·j·m_j(μ)/n.
+The k = 0 term is the law of a uniform permutation. The weights 1/z_μ form
+a probability measure in which the χ_k are orthonormal. So Cauchy–Schwarz
+bounds the total variation from the uniform type law by half the sum of
+the remaining |E χ_k(π)|/C(n−1, k). Here this is d_0 = (n·a_n − 1)/2,
+about 1/(2n).
+
+Given H, F arises from the type of Q' on n−1 labels by lengthening the
+cycle through a uniform label. Here π' = P'³ or id_2 + P''³, each with
+probability 1/2. The same kernel, applied to a uniform permutation of n−1
+labels, gives a uniform permutation of n labels conditioned on L ≥ 2.
+This is because inserting the new label after a uniform old label is a
+bijection onto the permutations in which the new label is not fixed.
+Total variation cannot increase under a common kernel, so
+    TV(law(F|H), law(F)) ≤ d_1 + d_0 + 1/n.
+Here 1/n is the probability of L = 1 for a uniform permutation. The term
+2d_1 is the average, over the two cases, of Σ_{k≥1} E χ_k(π')/C(n−2, k).
+The bound is (5/2)/n + O(n⁻²). The exact distance, computed from the
+formulas, lies between 1.15/n and 1.22/n for 10 ≤ n ≤ 22 (0.0525 at
+n=22). The type law and its conditional law given H match an exhaustive
+census for n ≤ 9.
+
+Consequence for filters. Let A be a set of feature values with
+Pr(F in A) = δ. Then |Pr(H | F in A)/Pr(H) − 1| ≤ TV/δ, so every filter
+with coverage much larger than 1/n gains nothing asymptotically. Smaller
+filters need a pointwise analysis like sections 4 and 5, and pointwise
+ratios need not tend to 1. When Q is a transposition through x, the
+ratio is exactly 3n/(2n+2) for n ≡ 2 (mod 3), 3/4 for n ≡ 0 and 0 for
+n ≡ 1 (computed for 14 ≤ n ≤ 29). That feature has probability
+5.7×10⁻¹¹ at n=14 and 1.1×10⁻³⁰ at n=29. When Q is a 3-cycle through x,
+the ratio is near 1/4 for n ≡ 2. Values like these are too rare to affect
+prediction rates. This note does not settle whether a filter with
+polynomially small coverage, of order 1/n or less, can keep a constant
+ratio.
+
+7. STATUS: WHAT IS CHECKED HOW
+
+Lean (VMPCFilter.lean, standalone, standard library; with VMPCSuccessor.lean):
+  - Relabeling P, S and P⁻¹ by a bijection relabels Q and T
+    (output_conj, hidden_conj, conj_back).
+  - The hit event and every return time under Q are invariant under joint
+    relabeling (hit_conj_iff, output_return_conj_iff, iter_conj).
+  - Q = T P³ for an arbitrary shift (output_factor).
+  - Splicing. Suppose π fixes a, and a is deleted from the cycle of t,
+    so its predecessor now maps to t(a). If w = π⁻¹(t⁻¹(a)) first returns
+    at time ℓ under the shortened map, then a first returns at time ℓ+1
+    under t∘π (splice_orbit).
+These statements are about functions on an arbitrary type. They say nothing
+about probability or finiteness.
+
+Written derivations, not formalized:
+  - the conjugation argument and bijections of 4.1;
+  - the uniform cycle-length distribution, and the independence of T' and
+    u, in 4.5;
+  - the character formulas (K1) and (K2); (K1) is classical;
+  - the exponential formula and the coefficient pattern of Lemma M;
+  - the assembly of Theorems A to E, and the bounds of 4.6, 5 and 6
+    except the step below.
+
+Exact computer-assisted step (Python integer arithmetic, not Lean): the
+shift test proving the ratio bounds of Corollary C for n ≥ 40, plus exact
+evaluation for 6 ≤ n ≤ 39.
+
+Finite computation, supporting only:
+  - exhaustive censuses of (L, H) for every L and every 3 ≤ n ≤ 14;
+  - (K1) and (K2) for every cycle type, n ≤ 10;
+  - the reduction for every n-cycle shift, n ≤ 7;
+  - Lemma M through m=400, and the closed forms against direct cycle-type
+    sums through n=18;
+  - the feature law F against an exhaustive census, n ≤ 9;
+  - exact TV values and rare-feature ratios, n ≤ 29.
+
+8. INTERPRETATION AND REMAINING GAPS
+
+The single-cycle filter does not yield a persistent advantage. It covers
+about 1/n of inputs. Its relative improvement in predicting T(x) is
+1 + 2/n + O(n⁻²). The advantage in the small-n table is a
+finite-size effect. More generally, neither a function of the cycle
+length through x nor a function of F with coverage much larger than 1/n
+predicts the hidden edge better than 2/n by a non-vanishing factor. The
+factor 2 over the uninformed rate 1/(n−1) comes from Q = T P³ and
+E[fix(P³)] = 2, not from any filter.
+
+Not covered:
+  - Features that use the fixed shift S. Section 4.1 averages S over its
+    conjugacy class, so everything above concerns statistics invariant
+    under joint relabeling. Predictors that use S, such as H₀ = Q S⁻¹ in
+    VMPC-shift-control.txt, need separate analysis.
+  - Values of F with coverage of order 1/n or smaller, other than the
+    cycle-length values, can keep constant pointwise ratios (section 6).
+    No classification is given.
+  - Edge prediction for the planted T is a diagnostic. Inversion succeeds
+    with any valid preimage, which these results do not address.
+  - VMPC one-wayness and P versus NP remain open.
+
+9. REPRODUCTION
+
+From the directory containing these files:
+
+    lean -DwarningAsError=true VMPCFilter.lean
+    python3 check_single_cycle_filter.py         # about 13 s
+    python3 check_invariant_features.py          # about 3 s
+    python3 check_single_cycle_filter.py --deep  # (K1),(K2) through n=10
+
+The n = 11 to 14 census rows are embedded in check_single_cycle_filter.py.
+To regenerate them (n=13 about 19 s, n=14 about 4.3 minutes on 14 cores):
+
+    cc -O2 -o census_single_cycle census_single_cycle.c -lpthread
+    ./census_single_cycle 13
+
+10. SOURCES
+
+G. Boccara, Nombres de représentations d'une permutation comme produit de
+deux cycles de longueurs données, Discrete Math. 29 (1980) 105–134 (cited
+here through Stanley).
+R. P. Stanley, Two enumerative results on cycles of permutations,
+European J. Combin. 32 (2011) 937–943, proof of Theorem 2.1.
+https://arxiv.org/abs/0901.2008
+Standard background: hook characters of S_n and the Murnaghan–Nakayama
+rule; the exponential formula (Stanley, Enumerative Combinatorics, vol. 2).
+Related work: Kulesza's draft §3.3.2 (conjugate cycle and
+cube), and Leaños, Moreno and Rivera-Martínez on m-th roots of
+permutations; Lemma M concerns the cube-root counting function.

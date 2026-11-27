@@ -1,0 +1,256 @@
+VMPC1 on outputs that consist of one cycle
+25 November 2026
+
+We tested three ways to use the complete cyclic ordering of the output.
+They give an exact symmetry and restrictions on candidate preimages.
+We did not find a polynomial-time inversion rule for a non-negligible
+fraction of these outputs.
+
+Throughout S(i)=i+1 modulo n, F_S(P)=P S P², and composition is read
+from right to left. The experiment samples P uniformly and conditions
+on Q=F_S(P) being one n-cycle. All probabilities of inversion below
+credit ANY valid preimage. Outputs receive their generated weights.
+The conditioning event has probability a_n ≥ 1/n by the exact coverage
+formula in VMPC-single-cycle-filter.txt.
+
+1. Cycle order and reversal
+
+Write C(i)=Q^i(0), so Q=C S C⁻¹. Put H=C⁻¹ S C and A=C⁻¹ P C.
+Then P is a solution exactly when A H A²=S. Moreover, for arbitrary
+permutations P,S,Q, multiplication by inverses gives
+
+    P S P²=Q    iff    P⁻¹ Q P⁻²=S.
+
+Combining these identities gives a bijection from the preimages of
+Q under F_S to the preimages of H under the SAME F_S, namely
+P ↦ C⁻¹ P⁻¹ C. The canonical order map for H is C⁻¹ because C fixes
+0. Applying the construction twice recovers the original output and
+preimage. Thus the transformation preserves the generated distribution
+on single-cycle outputs, including the multiplicities. It may supply
+another view of an instance, but it has exactly the same number of
+solutions and does not reduce its size.
+
+2. Can the hidden cycle be recovered from patterns in the output order?
+
+For a preimage R let T=R S R⁻¹, the cycle R(0),R(1),…,R(n−1).
+If T is known, choosing R(0)=u specifies
+the entire table by R(i)=T^i(u), leaving n anchors to verify. A natural
+proposal is that in Q-coordinates T has an affine form
+
+    T(C(i)) = C(a i+b mod n)     with gcd(a,n)=1.
+
+The list includes every stride, and allows every affine rearrangement
+which is a single cycle. Its size is at most n², regardless of anchor.
+At n=256, conditional on a generated output being a single cycle, the
+probability that ANY preimage has such a T is less than 2^(−234).
+
+Here is the more general statement. Let L(y) be a list of at most D
+permutations specified by a single-cycle output alone. Require covariance
+under a change of labels: L(g y g⁻¹)=g L(y) g⁻¹ as sets. The list may
+use the entire order, arbitrary distances and every choice of starting
+point. It has no separate input giving the public shift S. If
+log D=o(n log n), then for each fixed fraction α>0, except with
+probability exp(−Ω_α(n log n)), no candidate in L(Q) agrees in αn
+positions with T for ANY valid preimage. This concerns lists of fully
+specified permutations; it is not a bound on arbitrary properties or
+partial information about T.
+
+Proof of the probability bound. First sample P and U independently and
+uniformly among ALL permutations, using U as a temporary shift. Given P,
+Y=P U P² is uniform. Thus Y and P are independent. The hidden cycle map
+in this experiment satisfies
+
+    T=P U P⁻¹ = Y P⁻³.
+
+For fixed Y=y, agreement of T with candidate V at t or more positions
+therefore requires that the cube of the uniform permutation X=P⁻¹ agree
+with y⁻¹V at t or more positions. A fixed permutation has at most n!/t!
+permutations with that much agreement: choose t positions of agreement
+and permute the rest.
+
+Two cube-root counts are useful. Write c(X) for the number of cycles.
+For any target Z:
+
+ (i) At most 2^n n^(2m) of its cube roots X satisfy c(X)≤m.
+
+ (ii) The number of all its cube roots is at most
+      I_3(n)=Σ_{j=0}^{floor(n/3)} n!/[3^j j! (n−3j)!],
+      with equality for Z=id.
+
+Indeed X commutes with its cube Z. On the cycles of Z it acts either
+within one cycle or by permuting a triple of equal-length cycles. On
+a single preserved cycle of length l it is a rotation by u with
+3u=1 modulo l, giving at most one possibility. A triple forms one
+cycle of X. Designate its least label x and record X(x), X²(x).
+Commutation then determines X on the three cycles, since X³(x)=Z(x).
+There are at most 2^n choices of the subset of designated labels, and
+at most m triples, proving (i).
+
+For (ii), inject roots of Z into permutations J with J³=id. On each
+preserved Z-cycle set J=id. In a triple A→B→D→A under X, take A to
+contain the least label. Use J=X on A and B and J=Z⁻¹X on D. Every
+three steps now give the identity. Given J and Z one can see which
+Z-cycles are single and which are grouped, and the direction of each
+triple. Restore X on D by multiplying by Z. On singles the rotation
+above recovers X uniquely. Finally J³=id means its cycles have lengths
+one or three, giving the formula on counting J by its number of triples.
+
+For a uniform X, E[z^c(X)]=z(z+1)…(z+n−1)/n!. This follows by inserting
+a new label as a singleton or after any old label in its cycle. Taking
+z=n and applying Markov's inequality gives the first term below. By
+(i), agreement on t positions with any one list member has at most
+(n!/t!)2^n n^(2m) roots from the range c(X)≤m. A union bound shows
+that, for each fixed single-cycle y, the chance of a hit is bounded by
+
+    β = min{1, C(2n−1,n)/n^(m+1) + D 2^n n^(2m)/t!}.
+
+For an exact hit (t=n), (ii) gives the alternative β=min{1,D I_3(n)/n!}.
+All statements here about the free shift use independent Y and P.
+
+The joint event 'Y is a full cycle and the planted hidden map hits'
+has probability at most β/n. Conditioning the temporary shift U to be
+an n-cycle costs at most n. Covariance makes the result identical for
+each fixed n-cycle, including S. Hence the fraction of planted inputs
+with single-cycle output AND a hit is at most β at the fixed shift.
+For a set B of bad inputs, Cauchy–Schwarz and the written VMPC1 mean
+multiplicity bound give Pr[Q∈F_S(B)] ≤ sqrt(n p(n) Pr[P∈B]), where
+p(n) counts integer partitions and p(n)≤exp(3√n). Conditioning output
+on the single-cycle event now gives
+
+    Pr[any valid preimage has a hit | single cycle]
+        ≤ min{1, sqrt(n p(n) β)/a_n}.                              (1)
+
+See VMPC-average-preimages.txt for the multiplicity proof. For
+t=ceil(αn) with 0<α≤1 and m=floor(t/3), the two terms of β are each
+at most exp(−(α/3)n log n+o(n log n)) under the stated list growth.
+This proves the positive-fraction assertion. In the exact affine case,
+use D≤n² and a_n≥1/n. The squared probability is at most
+n^5 p(n) I_3(n)/n!, which is below 2^(−468) at n=256 by integer
+comparison. This is a finite proven bound, independent of any timings.
+
+3. Using both public cycles in a short composition
+
+The preceding list condition leaves out the relative labeling of S and
+Q. We tested a family that explicitly uses it. Allow any order map C
+satisfying Q=C S C⁻¹ (all n starting points). Can a valid preimage R
+be a word of length at most L in S, C and their inverses? Both C and
+the word can be selected after seeing all of Q. For L=o(n^(1/4)) the
+conditional probability of any such solution is at most
+
+    exp(−Ω(n/(L+1)²)).
+
+This is a bound on written composition length. Arbitrary table
+operations, or powers represented succinctly by a numerical exponent,
+can fall outside the model.
+
+Proof. For a proposed word w, substitution into the equation requires
+the word W=w s w² c s⁻¹ c⁻¹ to equal the identity when evaluated at
+(S,C). Its length is at most d=3L+4 and its free reduction is nonempty.
+To see the latter, use the group of integer triples with product
+(a,b,z)(a',b',z')=(a+a',b+b',z+z'+ab'). Set s=(1,0,0), c=(0,1,0).
+Then c s c⁻¹=(1,0,−1), whereas
+
+    (a,b,z) s (a,b,z)²=(3a+1, 3b, 3z+(3a+2)b).
+
+The middle coordinate forces b=0 and the last would require 3z=−1.
+Thus no value of w in this group could make W the identity.
+
+For independent uniform permutations s,c, the probability of satisfying
+any one nonempty reduced word of length at most d is ≤2^(−K) for
+K=floor(n/[4d(d+1)]). This follows directly from Sean Eberhard's
+Lemma 2.2, which bounds the probability for length k by
+[K k²/(n−Kk)]^K for K<n/k. Here the base is ≤1/2 when K≥1;
+K=0 gives the trivial bound. The lemma reveals successive trajectories
+of the word under the two independent permutations.
+Sean Eberhard, The trivial lower bound for the girth of S_n, Lemma 2.2.
+https://arxiv.org/pdf/1706.09972
+
+There are M=2·3^L−1 reduced words of length at most L, including the
+empty one. Union bound, then condition s to be a full cycle at cost n.
+By conjugation invariance this fixes s=S. For uniform c, q=c S c⁻¹ is
+uniform among full cycles and c is uniform among its n order maps.
+Allowing every order map for each q costs a second factor n. Thus at
+most a fraction δ ≤ min{1,n² M 2^(−K)} of uniform full cycles admit a
+solution of this form. For any family of δ(n−1)! outputs the fraction
+of generated inputs hitting it is ≤sqrt(p(n)δ), by Cauchy–Schwarz with
+the same mean multiplicity as above. Dividing by a_n gives the finite
+upper bound min{1,n² sqrt(p(n) M 2^(−K))}. Taking logs and using
+p(n)≤exp(3√n) proves the stated asymptotic rate.
+
+There is a related bound for words directly in S,Q, without C. With
+independent generators for s and p, substitute q=p s p² into
+w s w² q⁻¹. Its signed p-exponent is 9e−3 for integer e equal to the
+signed q-exponent of w, so the reduced word is nonempty. Its length
+is at most 12L+5. Using Eberhard's lemma, conditioning s to a cycle
+and conditioning the generated q to a cycle gives a bound
+min{1,n² M 2^(−floor(n/[4(12L+5)(12L+6)]))}. Here L=o(n^(1/3))
+suffices. The probabilities are taken in the planted model directly.
+
+4. Can an alignment between the two cycles be used in both directions?
+
+Every single-cycle Q admits n maps g with g S g⁻¹=Q. It may seem that
+the same g should also carry Q back to S, at least on many positions.
+This has a precise obstruction. For 1≤t<n the conditional probability
+that ANY such g does so on at least t positions is at most
+
+    min{1, n^(3/2) p(n)^(3/4) [n/((n−t)t!)]^(1/4)}.             (2)
+
+Indeed g Q g⁻¹=g² S g⁻². For a uniformly chosen permutation v, let B
+be the event v(Sx)=S(vx) at t or more positions. For any specified t
+source edges the remaining cyclic diagram is n−t directed paths,
+including isolated labels. To place them around the target cycle there
+are (n−t−1)! cyclic orders and n choices of initial offset, even when
+extra formerly missing edges happen to align. Summing over the chosen
+t edges gives Pr[B]≤n/((n−t)t!).
+
+Write b_v for the number of square roots of v. The exact sum
+Σ_v b_v²=n! p(n) counts pairs g²=h². Set h=g b. Their equality is
+equivalent to g⁻¹ b g=b⁻¹; every permutation is conjugate to its
+inverse, giving |centralizer(b)| choices of g. Each conjugacy class
+therefore contributes n!. Cauchy–Schwarz gives Pr[g²∈B]≤sqrt(p(n)Pr[B])
+for uniform g. At most n times this fraction of uniform cyclic outputs
+can have any successful alignment g. Transfer to generated outputs
+as in section 3 to obtain (2). For fixed ε>0 and t=ceil(εn)<n,
+(2) is exp(−(ε/4)n log n+O(n)). An exact symmetry is covered by
+choosing any smaller t. The same counting works between any fixed
+coprime strides of the source and target cycles, which again are full
+cycles. A union over at most n² stride pairs preserves the conclusion.
+
+5. Exhaustive checks and scope
+
+The census enumerates all n! possible planted inputs at each size.
+Its first numeric column counts distinct reachable full cycles.
+The other columns count planted inputs, giving each output its correct
+weight. Affine and short-word success credit any candidate in its full
+preimage set. The last column counts outputs with a two-way alignment
+weighted the same way; that symmetry alone supplies no preimage.
+
+    n  distinct   accepted   affine   word length ≤2   exact exchange
+    2         1          1        1                1                1
+    3         1          3        3                3                3
+    4         6         10       10               10               10
+    5        19         34       29               29               32
+    6        98        168      114              114               96
+    7       489        972      559              557              366
+    8      3388       6288     2816             2772             1216
+    9     26271      48816    11610            11610             4716
+
+VMPCCycleOrder.lean checks shift/output reversal, change of coordinates,
+the algebra relating hidden entries and cubes, and recovery from a
+known hidden cycle and one anchor. VMPCWordExponent.lean checks both
+noncancellation arguments and their word lengths. The probability
+transfers and root counts are written proofs; the short-word estimate
+uses Eberhard's published lemma. check_cycle_order.py verifies dual
+preimage sets for every reachable cyclic output at n≤9, the full table,
+the maximum cube-root count through n=8, and the 256 certificate.
+
+    python3 check_cycle_order.py
+    lean -DwarningAsError=true VMPCCycleOrder.lean
+    lean -DwarningAsError=true VMPCWordExponent.lean
+
+Decision from this pass. The affine fit and two-way alignment have
+negligible coverage. A short composition can exploit both public cycles
+but also has negligible coverage in the specified length range. A future
+positive result needs a concrete operation outside these families and a
+proof that it finds a valid preimage on enough generated instances.
+No such operation emerged from the cycle-order identities tested here.
