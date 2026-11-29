@@ -1,0 +1,172 @@
+Co liczy Φ w zapowiadanym dowodzie jednokierunkowości VMPC?
+Audyt publicznych wypowiedzi Bartosza Żółtaka, 28 listopada 2026 r.
+
+Uzupełnienie z 30 listopada 2026 r.
+
+W lutowym wpisie istotne jest wspólne ograniczenie czynników jedną
+stałą niezależną od etapu i rozmiaru permutacji. Już przy granicy
+99/100 iloczyn co najmniej a·n takich czynników maleje wykładniczo
+dla ustalonego a > 0. W opisie dowodu autor podaje mocniejszą granicę
+1/2. Poniższe pytanie dotyczy tego, jak zdarzenie opisane iloczynem
+wiąże się z szansą odwrócenia VMPC.
+https://pieknafunkcja.pl/postepy/#020226
+https://pieknafunkcja.pl/postepy/#080426
+
+Wniosek
+
+Z wypowiedzi autora wynika, że twierdzenie o małym prawdopodobieństwie
+dotyczy pewnego ciągu zdarzeń, a istnienie skutecznego algorytmu
+odwracającego VMPC miałoby pozwolić na zrealizowanie tego ciągu.
+W przejrzanych materiałach znaleźliśmy deklarację takiej implikacji.
+Do jej sprawdzenia wciąż potrzebne są definicja doświadczenia i argument
+łączący szanse powodzenia obu algorytmów.
+
+Udało się jednak rozstrzygnąć jedno węższe pytanie. Jeśli kolejne etapy
+wymagają zajścia zdarzeń ze stałego katalogu K podzbiorów jednej
+przestrzeni wyników, to wzdłuż jednego przebiegu najwyżej K etapów może
+ściśle zmniejszyć zbiór pozostałych wyników. Zastosowanie tego faktu do
+rękopisu zależy od tego, co autor liczy i co oznaczają warunki we wzorze.
+
+1. Co da się odczytać ze źródeł
+
+6 grudnia 2024 i 17 lutego 2025. Autor oznacza warunek odrębnym
+symbolem Φ z tyldą. Związek Φ z tym warunkiem przypisuje twierdzeniu
+FiCondP. Sam symbol nie określa, których odpowiedzi ani jakiej historii
+dotyczy warunek. W grudniu autor wyjaśnia, że część wzoru zasłonił.
+https://pieknafunkcja.pl/postepy/#061224
+https://pieknafunkcja.pl/postepy/#170225
+
+9 czerwca 2025. Autor nazywa Φ szeregiem zdarzeń. Gdyby istniał
+wielomianowy algorytm odwracający VMPC, w czasie wielomianowym można
+byłoby ten szereg zrealizować. Wpis wyjaśnia kierunek implikacji.
+W szczególności dopuszcza zbudowanie drugiej procedury z pierwszej.
+https://pieknafunkcja.pl/postepy/#090625
+
+14 sierpnia oraz 17 listopada 2025. Autor przywołuje odpowiednio
+monotoniczność prawdopodobieństwa przy zawieraniu się zdarzeń i równość
+prawdopodobieństw zdarzeń równoważnych. Obie zasady są poprawne w jednym
+doświadczeniu. W sierpniu kontekstem jest przejście między dwiema
+postaciami rozkładów. W listopadzie chodzi o fragment dowodu FiCondP.
+Żaden z tych fragmentów nie podstawia za oba zdarzenia sukcesu dowolnego
+algorytmu odwracającego i sukcesu procedury realizującej Φ.
+https://pieknafunkcja.pl/postepy/#140825
+https://pieknafunkcja.pl/postepy/#171125
+
+15 grudnia 2025. Wpis podaje, że liczba zdarzeń Φ jest niezależna
+od rozmiaru permutacji. Osobno podaje liczbę 24 zdarzeń obejmowanych
+przez FiCondP. Tekst nie utożsamia tych dwóch liczb ani nie określa,
+czy każde z tych zdarzeń jest pełnym ciągiem, typem etapu czy konkretnym
+zbiorem wyników. Podstawienie K = 24 wymagałoby dodatkowej przesłanki.
+https://pieknafunkcja.pl/postepy/#151225
+
+2 lutego 2026. Publiczna ilustracja pokazuje iloczyn od czynnika
+z indeksem 2 do czynnika z indeksem M. Warunki po kreskach są zakryte.
+Autor pisze, że M rośnie liniowo i że każdy czynnik jest mniejszy
+od 1/2. Druga ilustracja z wyprowadzeniem pokazuje nazwę wniosku
+Sj1nSiAll, ale treść kluczowych przesłanek jest zasłonięta.
+https://pieknafunkcja.pl/postepy/#020226
+https://pieknafunkcja.pl/postepy/final-formula.png
+https://pieknafunkcja.pl/postepy/deriving-final-formula2.png
+
+8 kwietnia, 7 października i 10 listopada 2026. W kwietniu autor
+ponownie łączy istnienie szybkiego algorytmu odwracającego z możliwością
+zrealizowania Φ. W październiku podaje nazwy wyników łączących model
+z końcowym twierdzeniem. W listopadzie wyjaśnia rolę indeksu początkowego
+2 i znów podaje niezależność liczby zdarzeń Φ od rozmiaru permutacji.
+Do odtworzenia doświadczenia potrzeba więcej niż indeksów i nazw.
+https://pieknafunkcja.pl/postepy/#080426
+https://pieknafunkcja.pl/postepy/#071026
+https://pieknafunkcja.pl/postepy/#101126
+
+2. Test dla powtarzających się zdarzeń
+
+Ustalmy rozmiar n i jedną przestrzeń losowania. Niech E₁,…,Eₘ będą
+wymaganiami kolejnych etapów, a Hⱼ = E₁ ∩ … ∩ Eⱼ zbiorem wyników,
+które spełniły wszystkie dotychczasowe wymagania. H₀ jest całą przestrzenią.
+Załóżmy, że prawdopodobieństwa rozważanych warunków Hⱼ₋₁ są dodatnie.
+
+Jeżeli Eⱼ = Eᵢ dla pewnego i < j, to Hⱼ₋₁ ⊆ Eᵢ = Eⱼ.
+Zatem Hⱼ = Hⱼ₋₁ i Pr(Eⱼ | Hⱼ₋₁) = 1. Jeśli m czynników jest
+mniejszych od jedności, to te m etapów musi używać m różnych zdarzeń.
+Przy najwyżej K zdarzeniach jest to niemożliwe dla m > K. W odniesieniu
+do lutowego zapisu byłoby m = M−1, o ile każdy z ukrytych warunków
+rzeczywiście oznacza spełnienie wszystkich wcześniejszych wymagań
+(ewentualnie w ramach wspólnego warunku początkowego). Po prefiksie
+o prawdopodobieństwie zero zwykły iloraz definiujący następne
+prawdopodobieństwo warunkowe jest niezdefiniowany.
+
+Ten test dotyczy identyczności podzbiorów przestrzeni wyników. Ta sama
+reguła zastosowana do kolejnych pozycji może za każdym razem oznaczać
+inny podzbiór. Także stała liczba alternatywnych pełnych ciągów może
+współistnieć z liniowo wieloma etapami wewnątrz każdego ciągu. Dla
+co najwyżej K pełnych zdarzeń o prawdopodobieństwie najwyżej ε każde,
+prawdopodobieństwo, że zajdzie którekolwiek z nich, wynosi najwyżej Kε.
+Wymaga to jeszcze wykazania, że ich suma obejmuje analizowany sukces.
+
+3. Jak mało mówi rachunek dla jednego ciągu odpowiedzi
+
+Wylosujmy jednostajnie słowo z m symboli z alfabetu {0,1,2,3}. Funkcja
+zwraca wejście bez zmian. Algorytm dostaje słowo i zwraca jego kopię.
+Odzyskuje dokładnie oryginał z prawdopodobieństwem 1.
+
+Ustalmy z góry jedno słowo t. Po dopasowaniu pierwszych j symboli
+pozostaje 4^(m−j) możliwych wejść. Prawdopodobieństwo dopasowania
+następnego symbolu wynosi 1/4, nawet po uwzględnieniu wszystkich
+poprzednich dopasowań. Szansa uzyskania dokładnie t wynosi więc 4^(−m).
+Istnieje jednak 4^m rozłącznych możliwych słów i każde jest poprawną
+odpowiedzią na odpowiadającym mu wejściu. Już przy dwóch symbolach
+każdy ustalony ciąg ma szansę 1/16, a algorytm wygrywa we wszystkich
+16 przypadkach. Każde wejście ma tu dokładnie jeden przeciwobraz.
+
+Przykład odróżnia dwa konkretne zdarzenia, których prawdopodobieństwa
+można policzyć. Nie przypisujemy autorowi żadnego z nich jako definicji Φ.
+
+4. Co wystarczyłoby do sprawdzenia deklarowanej implikacji
+
+W wariancie VMPC1, który badamy, losujemy permutację P jednostajnie,
+ustalamy publiczne przesunięcie S i przekazujemy algorytmowi A wartość
+Q = P ∘ S ∘ P². Sukces oznacza zwrócenie dowolnego R o tym samym obrazie.
+Niech s_A(n) będzie szansą tego sukcesu, z uwzględnieniem losowości A.
+
+By ocenić deklarację, trzeba określić losowanie dla Φ, informacje
+dostępne procedurze i warunki kolejnych etapów. Następnie potrzebne
+jest powiązanie sukcesu w obu doświadczeniach. Wystarczyłaby na przykład
+konstrukcja wielomianowej procedury B z każdego wielomianowego A taka,
+że nieznikoma szansa s_A daje B nieznikomą szansę osiągnięcia właśnie
+tego Φ, którego dotyczy udowodnione ograniczenie. Bezpośrednie zawieranie
+zdarzeń w tym samym doświadczeniu byłoby jednym ze sposobów. Możliwe
+jest również przekształcenie A w inną procedurę. Dla dowodu wyłącznie
+P ≠ NP wystarczyłoby nawet wykluczyć wielomianowy algorytm zawsze
+skuteczny na osiągalnych wyjściach; publiczna deklaracja silnej
+jednokierunkowości obejmuje więcej.
+
+Jeśli ktoś udowodni wykładniczą granicę sukcesu KAŻDEGO wydajnego
+algorytmu przy odzyskiwaniu dokładnie wylosowanego P, nasz wcześniejszy
+wynik o średniej liczbie przeciwobrazów daje też wykładniczą granicę
+przy zaliczaniu dowolnego przeciwobrazu VMPC1. Dowód pisemny znajduje
+się w VMPC-average-preimages.txt. Granica dotycząca jednej ustalonej
+ścieżki odpowiedzi nie stanowi takiej przesłanki.
+
+Stan weryfikacji i decyzja
+
+Lean 4.36.0 sprawdził skończoną postać testu w VMPCRepeatedEvents.lean.
+Twierdzenie repeated_event mówi, że ponowne zastosowanie tego samego
+predykatu zachowuje całą listę wyników, które dotąd przetrwały.
+Twierdzenie shrinking_count_le_catalog ogranicza liczbę ścisłych
+zmniejszeń długością katalogu nawet wtedy, gdy pozostałe etapy niczego
+nie usuwają. Jeden identyfikator oznacza ten sam predykat przez cały
+ciąg. Polecenie w katalogu z plikiem przy zainstalowanym Lean 4.36.0:
+
+    lean -DwarningAsError=true VMPCRepeatedEvents.lean
+
+Zawieranie się zdarzeń, dowód dla prawdopodobieństwa i przykład
+funkcji identycznościowej powyżej są argumentami pisemnymi. Pomocnicze
+pełne przeliczenie przykładu dla m od 1 do 4 dało odpowiednio szanse
+1/4, 1/16, 1/64 i 1/256 dla ustalonego słowa oraz 1 dla skopiowania
+wejścia. Ogólna formuła wynika ze zliczenia słów dla dowolnego m.
+
+Reguła zakończenia tego audytu została spełniona. W przejrzanych
+źródłach brak definicji i powiązania szans pozwalających rozstrzygnąć,
+który test stosuje się do Φ. Porównanie wpisów z grudnia i lutego
+pozostawia tę kwestię otwartą. Do wznowienia wystarczy
+publiczny fragment precyzujący doświadczenie i lemat o sukcesie.

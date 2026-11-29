@@ -1,13 +1,18 @@
 VMPC1 and the proposed event Φ
 24 November 2026 | Audit of the publicly stated probability argument
 
-Finding
+Editorial correction, 30 November 2026
 
-The public claim that linearly many conditional probabilities strictly
-below one suffice for strong one-wayness has an exact counterexample.
-The author's stronger claim uses one half. Under the specific reading
-that the factors are probabilities of successive true entries given the
-entire public output, VMPC1's own preimage counts rule out linearly many
+The original note read the February aside as allowing factors to approach
+one. The clarified reading uses a single constant below one. We withdraw
+the criticism of the aside. Section 2 retains the example to explain
+why the distinction matters. With linearly many factors a common
+bound of 99/100 already gives exponential decay. The bound actually
+reported for the proposed proof is one half.
+https://pieknafunkcja.pl/postepy/#020226
+
+Suppose the factors are probabilities of successive true entries given the
+entire public output. Then VMPC1's own preimage counts rule out linearly many
 such factors on typical outputs. The public material does not identify
 the actual factors with that reading. The status of the proposed Φ
 reduction and VMPC1 one-wayness remains open.
@@ -16,9 +21,11 @@ reduction and VMPC1 one-wayness remains open.
 
 The February post describes a product beginning at stage 2 and ending
 at M, with M growing linearly in the permutation size. It reports factors
-smaller than one half and adds that factors smaller than one would
-suffice. In the displayed formula the conditions after the vertical bars
-are obscured. The April post describes an implication from an efficient
+smaller than one half. The original aside used a shorter formulation
+about factors below one. Under the clarified condition, a common constant
+strictly below one suffices for decay of the product. In the displayed
+formula the conditions after the vertical bars are obscured. The April
+post describes an implication from an efficient
 randomized inverter to an efficient way to realize Φ. In particular an
 algorithmic reduction is a possible reading. The October and November
 updates discuss the manuscript and the claimed generality of the result.
@@ -42,8 +49,8 @@ largest surviving label. For 0≤j<n−1,
 The product of these n−1 strictly subunit factors equals 1/n. This is
 inverse-polynomial. It fails the standard negligibility test, for
 example against 1/n². This construction even uses the same uniform
-input space as VMPC1. It tests the asserted numerical sufficiency, and
-does not presume E_j is the author's Φ_j.
+input space as VMPC1. It tests a pointwise bound without a uniform gap.
+The events E_j are defined solely for this example.
 
 A constant upper bound c<1 independent of the stage and n would change
 the result. With at least a·n stages for a fixed a>0, the product is at

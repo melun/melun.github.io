@@ -1,16 +1,23 @@
 What the public VMPC arguments establish
 26 November 2026
 
-Verdict
+Editorial correction, 30 November 2026
 
-Bartosz Żółtak publicly claimed a solution of P versus NP in April 2026.
-His website's argument from estimated average inversion cost to strong
-one-wayness has an invalid inference. An exact counterexample below
-reproduces the numerical mean on the site's definition page. His February
-aside about probability factors below one also has a counterexample.
-These findings establish failures in the public reasoning. The separate
-claim about the event Φ, the truth of VMPC1 one-wayness, and the author's
-intentions cannot be decided by either counterexample.
+The original note treated a February aside as asserting that each factor
+could approach one. We withdraw this criticism. With a common constant
+bound below one, linearly many stages give the exponential decay claimed
+for the product. Section 2 distinguishes the two mathematical statements.
+https://pieknafunkcja.pl/postepy/#020226
+
+Section 1 tests the inference suggested by the informal definition page.
+Its example fixes the numerical mean and varies how often a polynomial
+budget suffices. The 2004 paper estimated the cost of a known method.
+The public April 2026 account of the proposed proof uses an event Φ.
+The mean-cost example gives no basis for identifying the mean as a
+premise of that manuscript or for deciding the one-wayness of VMPC1.
+https://pieknafunkcja.pl/definicja.php
+https://www.vmpcfunction.com/vmpc.pdf
+https://pieknafunkcja.pl/postepy/#080426
 
 1. An exact test of the estimated-mean argument
 
@@ -74,10 +81,13 @@ would need to be judged on its own premises.
 
 For n equally likely labels, successively discard one of the labels
 still allowed. There are n−1 strictly subunit conditional survival
-probabilities and their product is 1/n. This refutes the public aside
-that being below one suffices. A common upper bound of one half across
-linearly many stages would give exponential decay. The public April
-description says an efficient inverter could be turned into a procedure
+probabilities and their product is 1/n. This refutes only the reading
+that permits the factors to approach one with n. On the clarified reading,
+one constant applies across stages and input sizes. If there are at
+least a·n factors, each at most 99/100, their product is at most
+(99/100)^(a·n), exponentially small for fixed a>0. The stronger
+reported bound of one half also suffices for this calculation. The April
+post says an efficient inverter could be turned into a procedure
 realizing Φ. It leaves the actual conditional experiment and quantitative
 success transfer unspecified in the material we could verify.
 https://pieknafunkcja.pl/postepy/#020226

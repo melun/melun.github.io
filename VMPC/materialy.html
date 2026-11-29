@@ -6,15 +6,17 @@
 <main id="tresc" tabindex="-1"><div class="wrap article-wrap"><header class="article-intro">
 <p class="kicker">Dokumentacja badań</p>
 <h1>Źródła i materiały</h1>
-<p>Tu można porównać wnioski z wypowiedziami Bartosza Żółtaka, przeczytać wyprowadzenia i samodzielnie sprawdzić rachunki. Do dwóch głównych kontrprzykładów wystarcza kartka papieru. Dołączamy też ich formalizacje w Lean. Opracowanie i kod powstały przy udziale asystentów AI. Przy każdym wyniku wskazujemy, co uzasadnia podany wniosek.</p>
+<p>Tu można porównać wnioski z wypowiedziami Bartosza Żółtaka, przeczytać wyprowadzenia i samodzielnie sprawdzić rachunki. Przykład dotyczący średniej i rachunek iloczynu można sprawdzić na kartce. Dołączamy też formalizacje tych przykładów w Lean. Opracowanie i kod powstały przy udziale asystentów AI. Przy każdym wyniku wskazujemy, co uzasadnia podany wniosek.</p>
+<p class="source-links"><a href="analiza.html#korekta">Korekta z 30 listopada 2026 r. i jej uzasadnienie</a></p>
 <p><a class="cta" download="" href="materialy/vmpc-materialy.zip">Pobierz materiały badawcze (ZIP)</a></p>
-</header><div class="article-grid"><aside class="toc"><nav aria-label="Spis treści podstrony"><p class="kicker">Na tej stronie</p><a href="#zrodla">Co i kiedy ogłosił autor?</a><a href="#odtworzenie">Jak sprawdzić dwa kontrprzykłady?</a><a href="#katalog">Pliki do poszczególnych wyników</a></nav></aside><article class="article-body">
+</header><div class="article-grid"><aside class="toc"><nav aria-label="Spis treści podstrony"><p class="kicker">Na tej stronie</p><a href="#zrodla">Co i kiedy ogłosił autor?</a><a href="#odtworzenie">Jak sprawdzić oba rachunki?</a><a href="#katalog">Pliki do poszczególnych wyników</a></nav></aside><article class="article-body">
 <section class="prose" id="zrodla">
 <h2>Co i kiedy ogłosił autor?</h2>
 <ul>
 <li><strong>Luty 2004.</strong> Artykuł z konferencji FSE wprowadza VMPC. Autor szacuje średni koszt metody odwracania, którą znał w chwili pisania. Pytanie o dolne ograniczenie kosztu pozostawia otwarte. <a href="https://www.vmpcfunction.com/vmpc.pdf">Artykuł z FSE, s. 1 (PDF po angielsku)</a>.</li>
 <li><strong>23 grudnia 2021.</strong> Autor informuje o pierwszym szkicu wniosku końcowego i o dalszej pracy nad dowodem. <a href="https://pieknafunkcja.pl/postepy/#231221">Wpis z grudnia 2021 r.</a></li>
-<li><strong>2 lutego 2026.</strong> Autor ogłasza, że doszedł do merytorycznego końca pracy. W tym wpisie podaje ograniczenie każdego czynnika przez ½ i dodaje słabszy warunek, który sprawdzamy w analizie. <a href="https://pieknafunkcja.pl/postepy/#020226">Wpis o iloczynie prawdopodobieństw</a>.</li>
+<li><strong>9 czerwca i 15 grudnia 2025.</strong> W czerwcu autor opisuje przejście od szybkiego odwracania do realizacji ciągu zdarzeń Φ. W grudniu pisze, że liczba zdarzeń Φ jest niezależna od rozmiaru permutacji. <a href="https://pieknafunkcja.pl/postepy/#090625">Wpis czerwcowy</a> · <a href="https://pieknafunkcja.pl/postepy/#151225">wpis grudniowy</a>.</li>
+<li><strong>2 lutego 2026.</strong> Autor ogłasza, że doszedł do merytorycznego końca pracy. Podaje wspólną granicę ½ dla prawdopodobieństw warunkowych i liniowy wzrost liczby czynników. Przy tych założeniach iloczyn maleje wykładniczo. <a href="https://pieknafunkcja.pl/postepy/#020226">Wpis o iloczynie prawdopodobieństw</a>.</li>
 <li><strong>8 kwietnia 2026.</strong> Autor przedstawia swoją pracę jako rozwiązanie problemu P kontra NP i opisuje związek szybkiego odwracania z realizacją zdarzenia Φ. <a href="https://pieknafunkcja.pl/postepy/#080426">Wpis o zdarzeniu Φ</a>.</li>
 <li><strong>5 sierpnia i 10 listopada 2026.</strong> Autor opisuje zmiany w lematach i sposobie uzasadnienia ogólności wyniku. <a href="https://pieknafunkcja.pl/postepy/#050826">Wpis sierpniowy</a> i <a href="https://pieknafunkcja.pl/postepy/#101126">wpis listopadowy</a>.</li>
 </ul>
@@ -22,12 +24,12 @@
 <p>Clay Mathematics Institute klasyfikuje P kontra NP jako problem otwarty. W regulaminie nagrody wymienia trzy warunki rozpatrzenia rozwiązania: publikację w miejscu spełniającym kryteria CMI, upływ co najmniej dwóch lat oraz powszechną akceptację w międzynarodowej społeczności matematycznej. Te kryteria wyjaśniają procedurę nagrodową. Poprawność argumentu sprawdza się w samym dowodzie. <a href="https://www.claymath.org/millennium/p-vs-np/">Status problemu</a> i <a href="https://www.claymath.org/millennium-problems/rules/">regulamin CMI</a>.</p>
 </section>
 <section class="prose" id="odtworzenie">
-<h2>Jak sprawdzić dwa kontrprzykłady?</h2>
+<h2>Jak sprawdzić oba rachunki?</h2>
 <p>Rozpakuj archiwum i otwórz terminal w katalogu zawierającym plik <code>CZYTAJ.txt</code>. Pierwsze polecenie wymaga tylko Pythona 3 i korzysta z dokładnych ułamków. Drugie sprawdza m.in. wszystkie 460 osiągalnych wyjść VMPC1 dla permutacji sześciu elementów.</p>
 <pre><code>python3 sprawdz_przyklady.py
 python3 check_phi_audit.py</code></pre>
 <p>Dla rozmiaru 256 pierwszy program wypisze ułamek <strong>255/256</strong> przy budżecie n² oraz iloczyn <strong>1/256</strong> dla 255 etapów. Pierwszy wynik dotyczy skonstruowanego rozkładu kosztów, drugi eksperymentu z usuwaniem kolejnych etykiet.</p>
-<p>Formalizacje zweryfikowaliśmy w Lean 4.36.0 z włączonym traktowaniem ostrzeżeń jako błędów. Wszystkie 19 plików przeszło sprawdzenie z biblioteką standardową. Dwa pliki dotyczące głównych kontrprzykładów możesz sprawdzić osobno.</p>
+<p>Formalizacje zweryfikowaliśmy w Lean 4.36.0 z włączonym traktowaniem ostrzeżeń jako błędów. Wszystkie 20 plików przeszło sprawdzenie z biblioteką standardową. Poniższe dwa polecenia pozwalają sprawdzić osobno przykład ze średnią i rachunek dla usuwanych etykiet.</p>
 <pre><code>lean -DwarningAsError=true VMPCMeanCost.lean
 lean -DwarningAsError=true VMPCStageProduct.lean</code></pre>
 <p>Lean sprawdza sumy, liczebności zdarzeń oraz tożsamości arytmetyczne. Znaczenie tych twierdzeń dla publicznego argumentu przedstawiamy w <a href="analiza.html">analizie</a>. Polecenia dla całego zestawu znajdziesz w <a href="materialy/CZYTAJ.txt">polskiej instrukcji</a>.</p>
@@ -35,9 +37,10 @@ lean -DwarningAsError=true VMPCStageProduct.lean</code></pre>
 <section class="prose" id="katalog">
 <h2>Pliki do poszczególnych wyników</h2>
 <p>Wybierz temat, aby otworzyć jego dokumentację. Polską syntezę rezultatów zawiera strona <a href="wyniki.html">Wyniki badań</a>. Angielskie notatki w paczce zachowują szczegóły rachunków i przyjętą w nich notację.</p>
-<details open=""><summary>Dwa kontrprzykłady i znaczenie Φ</summary>
+<details open=""><summary>Średni koszt, iloczyn prawdopodobieństw i znaczenie Φ</summary>
 <ul>
 <li><a href="materialy/VMPC-public-claim-audit.txt">Audyt argumentu o średniej i kalendarium (ang.)</a></li>
+<li><a href="materialy/VMPC-Phi-zdarzenia-PL.txt">Co liczy Φ? Audyt źródeł z 28 listopada (po polsku)</a> · <a href="materialy/VMPCRepeatedEvents.lean">Ograniczenie liczby etapów dla ustalonego katalogu zdarzeń (Lean)</a></li>
 <li><a href="materialy/VMPC-phi-audit.txt">Warunki iloczynu i interpretacja ujawniania wpisów (ang.)</a></li>
 <li><a href="materialy/VMPCMeanCost.lean">Średnia i liczba przypadków w budżecie (Lean)</a></li>
 <li><a href="materialy/VMPCStageProduct.lean">Iloczyn teleskopowy (Lean)</a> i <a href="materialy/VMPCFiberReveal.lean">zmniejszanie zbioru dopuszczalnych wejść (Lean)</a></li>
@@ -65,4 +68,4 @@ lean -DwarningAsError=true VMPCStageProduct.lean</code></pre>
 </ul></details>
 </section>
 </article></div></div></main>
-<footer class="sitefoot"><div class="wrap foot-inner"><a class="brand" href="index.html"><img src="assets/znak.png" width="24" height="24" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><p>Niezależna analiza matematyczna · 27 listopada 2026 r.</p><a class="totop" href="#tresc">Do góry ↑</a></div></footer></body></html>
+<footer class="sitefoot"><div class="wrap foot-inner"><a class="brand" href="index.html"><img src="assets/znak.png" width="24" height="24" alt="">VMPC<span class="brand-suffix"> / Raport</span></a><p>Ostatnia aktualizacja · 30 listopada 2026 r.</p><a class="totop" href="#tresc">Do góry ↑</a></div></footer></body></html>

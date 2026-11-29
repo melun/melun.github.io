@@ -5,6 +5,25 @@ P jest permutacją wybraną jednostajnie ze zbioru n! możliwości.
 Przy zadanym Q odwrócenie oznacza znalezienie dowolnej poprawnej
 permutacji R spełniającej R ∘ S ∘ R² = Q.
 
+Korekta redakcyjna z 30 listopada 2026 r.
+
+W notatkach z 24 i 26 listopada potraktowaliśmy uwagę z wpisu z 2 lutego
+zbyt szeroko. Przykład z iloczynem 1/n dotyczy zmiennych czynników,
+które mogą dowolnie zbliżać się do 1. Po doprecyzowaniu chodzi o jedną
+stałą, np. 99/100. Jeśli każdy z co najmniej a·n czynników jest najwyżej
+równy tej stałej, to iloczyn jest najwyżej równy (99/100)^(a·n), przy
+ustalonym a > 0. Wycofujemy zarzut dotyczący tej uwagi.
+https://pieknafunkcja.pl/postepy/#020226
+
+Przykład ze średnią odnosi się do popularnego objaśnienia na stronie
+z definicją. Pokazuje, że sama średnia kosztu nie wyznacza szansy sukcesu
+w zadanym czasie. Artykuł z FSE 2004 omawiał koszt znanej wówczas metody.
+Brakuje podstaw do przypisania tego rozumowania obecnemu rękopisowi.
+Kwietniowy wpis przedstawia inny argument, oparty na zdarzeniu Φ.
+https://pieknafunkcja.pl/definicja.php
+https://www.vmpcfunction.com/vmpc.pdf
+https://pieknafunkcja.pl/postepy/#080426
+
 Jak odtworzyć główne rachunki
 
 Rozpakuj archiwum i przejdź do katalogu z tym plikiem.
@@ -39,12 +58,18 @@ VMPCMeanCost.lean weryfikuje tożsamość dla średniej, liczebność grupy
 mieszczącej się w budżecie i wybrane własności przykładu z bitem
 rozróżniającym dwie klasy wejść. VMPCStageProduct.lean sprawdza
 liczności zdarzeń i tożsamość iloczynu przez mnożenie krzyżowe.
-Treść matematyczną wniosków o VMPC i szczegóły źródłowe omawia witryna.
+VMPCRepeatedEvents.lean sprawdza, że przy kolejnych testach z katalogu
+K ustalonych zdarzeń najwyżej K razy może ubyć możliwych wyników.
+Ponowne sprawdzenie już spełnionego warunku zachowuje całą listę
+wyników, które przetrwały wcześniejsze testy. Dowód obejmuje również
+ciągi, w których niektóre testy niczego nie usuwają.
+Plik VMPC-Phi-zdarzenia-PL.txt wyjaśnia po polsku, kiedy ten wynik
+miałby zastosowanie do zdarzenia Φ z publicznych wypowiedzi Żółtaka.
 
 O plikach
 
 Opracowania stron „Analiza” oraz „Wyniki” przedstawiają wnioski po
-polsku. Pliki VMPC-*.txt zachowują wcześniejszy angielski opis
+polsku. Wcześniejsze anglojęzyczne notatki VMPC-*.txt zachowują opis
 wyprowadzeń, założeń i zakresu formalizacji. Zaktualizowano w nich
 lokalne ścieżki. Pliki .lean zawierają definicje i twierdzenia Lean.
 Skrypty .py wykonują obliczenia, a cztery pliki .c służą do zliczania
